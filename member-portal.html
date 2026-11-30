@@ -539,7 +539,7 @@ function hp(p){ let h=0; for(let i=0;i<p.length;i++){h=Math.imul(31,h)+p.charCod
 function seedAdmin(){
   let ms=G(KM);
   if(!ms.find(m=>m.id==='SNE-ADMIN-0001')){
-    ms.push({id:'SNE-ADMIN-0001',name:'Frederick Owusu Boakye',voice:'Conductor',role:'Executive Director',phone:'0548580708',year:'2015',pin:hp('moxart2024'),status:'active',isAdmin:true});
+    ms.push({id:'SNE-ADMIN-0001',name:'Frederick Owusu Boakye',voice:'Music Director',role:'Executive Director',phone:'0548580708',year:'2015',pin:hp('moxart2024'),status:'active',isAdmin:true});
     S(KM,ms);
   }
 }

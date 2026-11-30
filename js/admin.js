@@ -34,7 +34,7 @@ function getAdminPin(){ return localStorage.getItem(KP) || ADMIN_DEFAULT_PIN; }
 function seedAdmin(){
   let ms=G(KM);
   if(!ms.find(m=>m.id===ADMIN_ID)){
-    ms.push({id:ADMIN_ID,name:'Frederick Owusu Boakye',voice:'Conductor',role:'Executive Director',phone:'0548580708',year:'2015',pin:ADMIN_DEFAULT_PIN,status:'active',isAdmin:true});
+    ms.push({id:ADMIN_ID,name:'Frederick Owusu Boakye',voice:'Music Director',role:'Executive Director',phone:'0548580708',year:'2015',pin:ADMIN_DEFAULT_PIN,status:'active',isAdmin:true});
     S(KM,ms);
   }
 }
