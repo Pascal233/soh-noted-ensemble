@@ -650,10 +650,12 @@ function renderLive(){
       <td>${m.voice}</td>
       <td><span class="adm-pill ${cls}">${cap(st)}</span></td>
       <td>${tm}</td>
-      <td style="display:flex;gap:5px;flex-wrap:wrap">
+      <td style="display:flex;gap:5px;flex-wrap:wrap;align-items:center">
         ${st==='pending'?`<button class="adm-btn adm-btn-green adm-btn-sm" onclick="liveApprove('${sId}','${m.id}')">Approve</button><button class="adm-btn adm-btn-danger adm-btn-sm" onclick="liveReject('${sId}','${m.id}')">Reject</button>`:''}
         ${st==='absent'?`<button class="adm-btn adm-btn-green adm-btn-sm" onclick="liveMarkPresent('${sId}','${m.id}')">Mark Present</button>`:''}
         ${st==='present'?`<button class="adm-btn adm-btn-sm adm-btn-o" onclick="liveRemove('${sId}','${m.id}')">Remove</button>`:''}
+        ${st==='excused'&&r.excuseReason?`<span style="font-size:.74rem;color:var(--amber);font-style:italic;max-width:220px;white-space:normal">"${r.excuseReason}"</span>`:''}
+        ${st==='excused'?`<button class="adm-btn adm-btn-green adm-btn-sm" onclick="liveApprove('${sId}','${m.id}')">Mark Present</button>`:''}
       </td>
     </tr>`;
   }).join('')||'<tr><td colspan="6" class="adm-empty">No members match filter.</td></tr>';
