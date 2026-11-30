@@ -456,20 +456,29 @@ input,select,textarea{font-family:'Montserrat',sans-serif}
           </div>
           <div class="fin-form-row2">
             <div class="fin-fg">
-              <label>Month</label>
-              <select id="recMonth">
+              <label>Date of Payment</label>
+              <input type="date" id="recDate"/>
+            </div>
+            <div class="fin-fg">
+              <label>Payment Period <small style="color:var(--t400);font-weight:400;text-transform:none;letter-spacing:0">— which month this covers</small></label>
+              <select id="recPeriod">
+                <option value="">Auto-detect from date above</option>
                 <option value="01">January</option><option value="02">February</option><option value="03">March</option>
                 <option value="04">April</option><option value="05">May</option><option value="06">June</option>
                 <option value="07">July</option><option value="08">August</option><option value="09">September</option>
                 <option value="10">October</option><option value="11">November</option><option value="12">December</option>
               </select>
             </div>
+          </div>
+          <div class="fin-form-row2" id="recYearRow">
             <div class="fin-fg">
-              <label>Year</label>
+              <label>Year <small style="color:var(--t400);font-weight:400;text-transform:none;letter-spacing:0">— if different from date above</small></label>
               <select id="recYear">
+                <option value="">Auto from date</option>
                 <option>2025</option><option>2026</option><option>2027</option><option>2028</option>
               </select>
             </div>
+            <div></div>
           </div>
           <div class="fin-fg">
             <label>Note (optional)</label>
@@ -809,12 +818,9 @@ function launchDash(){
   // Set date/time defaults
   const now = new Date().toISOString().slice(0,16);
   ['expDate','incDate'].forEach(id=>{ const el=document.getElementById(id); if(el) el.value=now; });
-  // Set month/year defaults
-  const d = new Date();
-  const mo = (d.getMonth()+1).toString().padStart(2,'0');
-  const yr = d.getFullYear().toString();
-  const recM=document.getElementById('recMonth'); if(recM) recM.value=mo;
-  const recY=document.getElementById('recYear');  if(recY) recY.value=yr;
+  // Set payment date default to today
+  const today = new Date().toISOString().split('T')[0];
+  const recD=document.getElementById('recDate'); if(recD) recD.value=today;
   loadOverview();
 }
 
@@ -878,7 +884,8 @@ function loadOverview(){
   else{
     rl.innerHTML = all.map(e=>{
       if(e._t==='payment'){
-        return `<div class="fin-entry"><div class="fin-entry-left"><p class="fin-entry-label">${e.memberName||e.memberId||'—'}</p><p class="fin-entry-meta"><span class="fin-cat-badge" style="background:${e._color}">${e._catLabel}</span> ${monthName(e.month)} ${e.year}</p></div><span class="fin-entry-amt" style="color:#166534">+${fmt(e.amount)}</span></div>`;
+        const displayDate = e.paymentDate ? fmtDate(e.paymentDate+'T12:00:00') : fmtDate(e._dt);
+        return `<div class="fin-entry"><div class="fin-entry-left"><p class="fin-entry-label">${e.memberName||e.memberId||'—'}</p><p class="fin-entry-meta"><span class="fin-cat-badge" style="background:${e._color}">${e._catLabel}</span> ${monthName(e.month)} ${e.year} &nbsp;·&nbsp; Paid ${displayDate}</p></div><span class="fin-entry-amt" style="color:#166534">+${fmt(e.amount)}</span></div>`;
       }
       if(e._t==='income'){
         const tcols={Donation:'#166534',Offering:'#1e3a8a',Sponsorship:'#7c3aed',Fundraising:'#b45309',Other:'#64748b'};
@@ -953,7 +960,7 @@ function loadRecRecent(){
   const tbody=document.getElementById('recRecentBody');
   if(!all.length){ tbody.innerHTML='<tr><td colspan="6" class="fin-empty">No recent entries.</td></tr>'; return; }
   tbody.innerHTML=all.slice(0,8).map(r=>`<tr>
-    <td>${fmtDate(r.paidDate)}</td>
+    <td>${r.paymentDate ? fmtDate(r.paymentDate+'T12:00:00') : fmtDate(r.paidDate)}</td>
     <td><strong>${r.memberName||'—'}</strong></td>
     <td style="font-family:monospace;font-size:.74rem">${r.memberId||'—'}</td>
     <td><span class="fin-pill ${r._pill}">${r._catLabel}</span></td>
@@ -967,8 +974,7 @@ document.getElementById('saveRecBtn').addEventListener('click', () => {
   const mId    = document.getElementById('recMemberId').value.trim().toUpperCase();
   const catKey = document.getElementById('recCategory').value;
   const amount = parseFloat(document.getElementById('recAmount').value);
-  const month  = document.getElementById('recMonth').value;
-  const year   = document.getElementById('recYear').value;
+  const recDate= document.getElementById('recDate').value;        // e.g. "2026-11-15"
   const note   = document.getElementById('recNote').value.trim();
   const err    = document.getElementById('recErr');
   err.textContent='';
@@ -976,13 +982,21 @@ document.getElementById('saveRecBtn').addEventListener('click', () => {
   if(!name){ err.textContent='Please enter the member name.'; return; }
   if(!catKey){ err.textContent='Please select a payment category.'; return; }
   if(!amount||amount<=0){ err.textContent='Please enter a valid amount.'; return; }
+  if(!recDate){ err.textContent='Please select the date of payment.'; return; }
+
+  // Derive month/year from the date picker; allow period override
+  const d = new Date(recDate+'T12:00:00');
+  const periodSel = document.getElementById('recPeriod').value;
+  const yearSel   = document.getElementById('recYear').value;
+  const month = periodSel || (d.getMonth()+1).toString().padStart(2,'0');
+  const year  = (yearSel && yearSel!=='') ? yearSel : d.getFullYear().toString();
 
   const cat = PAY_CATS[catKey];
   let rs = G(cat.key);
   // Check if already paid for this month/year (allow override with note)
   const existing = rs.find(r=>r.memberId===mId&&r.month===month&&r.year===year);
   if(existing&&existing.paid&&!note){
-    err.textContent='This member already has a paid record for this month. Add a note to record an additional payment.';
+    err.textContent='This member already has a paid record for '+monthName(month)+' '+year+'. Add a note to record an additional payment.';
     return;
   }
 
@@ -990,9 +1004,10 @@ document.getElementById('saveRecBtn').addEventListener('click', () => {
     memberId:   mId||'—',
     memberName: name,
     month, year,
+    paymentDate: recDate,                       // exact date e.g. "2026-11-15"
     amount,
     paid: true,
-    paidDate: new Date().toISOString(),
+    paidDate: new Date(recDate+'T12:00:00').toISOString(),
     note: note||'',
     recordedBy: CU?.name||'Finance Director'
   };
@@ -1005,20 +1020,25 @@ document.getElementById('saveRecBtn').addEventListener('click', () => {
   }
   S(cat.key, rs);
 
-  // Clear form
+  // Reset form (keep date as today)
   document.getElementById('recMemberName').value='';
   document.getElementById('recMemberId').value='';
   document.getElementById('recAmount').value='';
   document.getElementById('recNote').value='';
   document.getElementById('recCategory').value='';
+  document.getElementById('recPeriod').value='';
+  document.getElementById('recYear').value='';
 
   loadRecRecent();
-  toast(`${name} — ${cat.label} recorded!`, 'success');
+  toast(`${name} — ${cat.label} recorded for ${monthName(month)} ${year}!`, 'success');
 });
 
 document.getElementById('clearRecBtn').addEventListener('click', () => {
   ['recMemberName','recMemberId','recAmount','recNote'].forEach(id=>document.getElementById(id).value='');
   document.getElementById('recCategory').value='';
+  document.getElementById('recPeriod').value='';
+  document.getElementById('recYear').value='';
+  document.getElementById('recDate').value=new Date().toISOString().split('T')[0];
   document.getElementById('recErr').textContent='';
 });
 
@@ -1047,7 +1067,7 @@ function renderPayHistory(){
   const tbody=document.getElementById('payHistBody');
   if(!all.length){tbody.innerHTML='<tr><td colspan="9" class="fin-empty">No records match your filter.</td></tr>';return;}
   tbody.innerHTML=all.map(r=>`<tr>
-    <td>${fmtDate(r.paidDate)}</td>
+    <td>${r.paymentDate ? fmtDate(r.paymentDate+'T12:00:00') : fmtDate(r.paidDate)}</td>
     <td><strong>${r.memberName||'—'}</strong></td>
     <td style="font-family:monospace;font-size:.74rem">${r.memberId||'—'}</td>
     <td><span class="fin-pill ${r._pill}">${r._catLabel}</span></td>
@@ -1072,8 +1092,11 @@ function exportPayments(){
   let all=[];
   Object.entries(PAY_CATS).forEach(([k,c])=>{ G(c.key).filter(r=>r.paid).forEach(r=>all.push({...r,_catLabel:c.label})); });
   all.sort((a,b)=>new Date(b.paidDate||0)-new Date(a.paidDate||0));
-  let csv='Date Paid,Member Name,Member ID,Category,Month,Year,Amount,Note,Recorded By\n';
-  all.forEach(r=>{ csv+=`"${fmtDate(r.paidDate)}","${r.memberName||''}","${r.memberId||''}","${r._catLabel}","${monthName(r.month)}","${r.year}",${r.amount},"${r.note||''}","${r.recordedBy||''}"\n`; });
+  let csv='Date Paid,Payment Date,Member Name,Member ID,Category,Month,Year,Amount,Note,Recorded By\n';
+  all.forEach(r=>{ 
+    const exactDate = r.paymentDate ? fmtDate(r.paymentDate+'T12:00:00') : fmtDate(r.paidDate);
+    csv+=`"${fmtDate(r.paidDate)}","${exactDate}","${r.memberName||''}","${r.memberId||''}","${r._catLabel}","${monthName(r.month)}","${r.year}",${r.amount},"${r.note||''}","${r.recordedBy||''}"\n`; 
+  });
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='SNE_Payments_'+new Date().toISOString().split('T')[0]+'.csv';a.click();
   toast('Payments exported!','success');
 }
@@ -1390,7 +1413,7 @@ function generateReport(){
             <tbody>
               ${payRows.map((r,i)=>`
                 <tr style="border-bottom:1px solid var(--border-lt);background:${i%2===0?'#fff':'#f8faf8'}">
-                  <td style="padding:10px 12px;color:var(--t600)">${fmtDate(r.paidDate)}</td>
+                  <td style="padding:10px 12px;color:var(--t600)">${r.paymentDate ? fmtDate(r.paymentDate+'T12:00:00') : fmtDate(r.paidDate)}</td>
                   <td style="padding:10px 12px;font-weight:700">${r.memberName||'—'}</td>
                   <td style="padding:10px 12px;font-family:monospace;font-size:.74rem">${r.memberId||'—'}</td>
                   <td style="padding:10px 12px"><span class="rpt-pill fin-pill ${r._pill}">${r._catLabel}</span></td>
