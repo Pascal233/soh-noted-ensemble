@@ -8,175 +8,534 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="css/portal.css"/>
+<style>
+/* ═══════════════════════════════════════════════════
+   Member Portal — Full Dashboard
+   Brand: Navy #1e3a8a / Crimson #be123c
+   ═══════════════════════════════════════════════════ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Montserrat','Segoe UI',Arial,sans-serif;color:#0f172a;background:#f1f5f9;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+button{font-family:'Montserrat',sans-serif;cursor:pointer;border:none;background:none}
+input,select,textarea{font-family:'Montserrat',sans-serif}
+
+:root{
+  --navy:      #1e3a8a;
+  --navy-mid:  #1d4ed8;
+  --navy-dark: #0f1e4a;
+  --navy-deep: #0a1428;
+  --crimson:   #be123c;
+  --green:     #15803d;
+  --amber:     #b45309;
+  --purple:    #7c3aed;
+  --white:     #ffffff;
+  --bg:        #f1f5f9;
+  --border:    #e2e8f0;
+  --border-lt: #f1f5f9;
+  --t900:      #0f172a;
+  --t700:      #1e293b;
+  --t600:      #475569;
+  --t400:      #94a3b8;
+  --sh0: 0 1px 3px rgba(15,23,36,.06);
+  --sh1: 0 2px 10px rgba(15,23,36,.08);
+  --sh2: 0 6px 24px rgba(15,23,36,.12);
+  --sh3: 0 16px 48px rgba(15,23,36,.18);
+  --ease: .25s cubic-bezier(.4,0,.2,1);
+  --r:  8px;
+  --rl: 14px;
+  --rxl:20px;
+  --sidebar: 252px;
+  --topbar:  60px;
+  --fd: 'Cormorant Garamond',Georgia,serif;
+  --fb: 'Montserrat','Segoe UI',Arial,sans-serif;
+}
+
+/* ══════════════════════════════════════════
+   LOGIN SCREEN
+══════════════════════════════════════════ */
+.mem-login-screen{
+  min-height:100vh;
+  background:linear-gradient(135deg,var(--navy-deep) 0%,var(--navy-dark) 50%,#1a0a2e 100%);
+  display:flex;align-items:center;justify-content:center;
+  padding:20px;position:relative;overflow:hidden;
+}
+.mem-login-screen::before{content:'';position:absolute;width:600px;height:600px;border-radius:50%;background:rgba(29,78,216,.08);top:-200px;right:-200px}
+.mem-login-screen::after{content:'';position:absolute;width:400px;height:400px;border-radius:50%;background:rgba(190,18,60,.06);bottom:-140px;left:-100px}
+
+.mem-login-card{
+  background:var(--white);border-radius:var(--rxl);
+  padding:48px 44px;width:100%;max-width:430px;
+  box-shadow:var(--sh3);text-align:center;
+  position:relative;z-index:1;
+  border-top:4px solid var(--navy);
+}
+.mem-login-logo{width:80px;height:80px;border-radius:50%;object-fit:contain;background:var(--bg);padding:6px;margin:0 auto 20px;box-shadow:var(--sh2);border:2px solid var(--border);display:block}
+.mem-login-card h1{font-family:var(--fd);font-size:2rem;font-weight:700;color:var(--navy-dark);margin-bottom:4px}
+.mem-login-sub{font-size:.84rem;color:var(--t600);margin-bottom:28px;line-height:1.6}
+
+.mem-tabs{display:flex;background:#f1f5f9;border-radius:50px;padding:5px;margin-bottom:26px;gap:4px;border:1px solid var(--border)}
+.mem-tab{flex:1;padding:9px 12px;border-radius:50px;font-size:.74rem;font-weight:700;color:var(--t400);transition:all var(--ease);cursor:pointer;border:none;background:none;font-family:var(--fb);letter-spacing:.03em}
+.mem-tab.active{background:var(--navy);color:#fff;box-shadow:0 4px 12px rgba(30,58,138,.2)}
+.mem-tab:hover:not(.active){color:var(--t700);background:rgba(30,58,138,.05)}
+
+.mem-panel{display:none}
+.mem-panel.active{display:block}
+
+.mem-fg{margin-bottom:18px;text-align:left}
+.mem-fg label{display:block;font-size:.64rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--t700);margin-bottom:7px}
+.mem-input-wrap{position:relative;display:flex;align-items:center}
+.mem-input-icon{position:absolute;left:14px;color:var(--t400);display:flex;align-items:center;pointer-events:none}
+.mem-fg input{width:100%;padding:12px 14px 12px 42px;border:1.5px solid var(--border);border-radius:var(--r);font-family:var(--fb);font-size:.88rem;color:var(--t900);background:var(--bg);transition:border-color var(--ease),box-shadow var(--ease)}
+.mem-fg input:focus{outline:none;border-color:var(--navy-mid);background:var(--white);box-shadow:0 0 0 3px rgba(30,58,138,.1)}
+.mem-eye{position:absolute;right:12px;color:var(--t400);cursor:pointer;background:none;border:none;display:flex;align-items:center;padding:4px;border-radius:5px;transition:color var(--ease)}
+.mem-eye:hover{color:var(--navy)}
+.mem-error{font-size:.78rem;color:var(--crimson);min-height:16px;margin:6px 0;text-align:left;display:flex;align-items:center;gap:5px}
+.mem-error:not(:empty)::before{content:'';display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--crimson);flex-shrink:0}
+.mem-submit-btn{width:100%;padding:13px;background:linear-gradient(135deg,var(--navy-dark),var(--navy-mid));color:#fff;border:none;border-radius:var(--r);font-family:var(--fb);font-size:.84rem;font-weight:700;letter-spacing:.06em;cursor:pointer;transition:all var(--ease);margin-top:4px}
+.mem-submit-btn:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(30,58,138,.35)}
+.mem-back{display:inline-flex;align-items:center;gap:6px;margin-top:20px;font-size:.8rem;color:var(--t400);transition:color var(--ease)}
+.mem-back:hover{color:var(--navy)}
+
+/* ══════════════════════════════════════════
+   DASHBOARD SHELL
+══════════════════════════════════════════ */
+.mem-dash{display:flex;min-height:100vh}
+
+/* ── SIDEBAR ── */
+.mem-sidebar{
+  width:var(--sidebar);flex-shrink:0;
+  background:linear-gradient(180deg,var(--navy-deep) 0%,var(--navy-dark) 60%,#0d1f4a 100%);
+  display:flex;flex-direction:column;
+  position:fixed;top:0;left:0;bottom:0;z-index:300;
+  transition:transform var(--ease);
+  overflow-y:auto;overflow-x:hidden;
+  border-right:1px solid rgba(255,255,255,.05);
+}
+.mem-sidebar-brand{display:flex;align-items:center;gap:12px;padding:22px 20px 20px;border-bottom:1px solid rgba(255,255,255,.07);flex-shrink:0}
+.mem-sidebar-brand img{width:40px;height:40px;border-radius:50%;background:white;padding:2px;object-fit:contain;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.mem-brand-name{display:block;font-family:var(--fd);font-size:1rem;font-weight:700;color:#fff}
+.mem-brand-tag{display:block;font-size:.56rem;color:rgba(255,255,255,.35);letter-spacing:.1em;text-transform:uppercase;margin-top:2px}
+
+/* Member identity card in sidebar */
+.mem-id-card{margin:14px 12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:var(--rl);padding:14px;text-align:center}
+.mem-id-avatar{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--navy),var(--navy-mid));color:#fff;font-family:var(--fd);font-size:1.4rem;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 10px;border:2px solid rgba(255,255,255,.2)}
+.mem-id-name{font-family:var(--fd);font-size:.95rem;font-weight:700;color:#fff;margin-bottom:3px}
+.mem-id-role{font-size:.62rem;color:rgba(255,255,255,.45);text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px}
+.mem-id-num{font-size:.64rem;color:rgba(255,255,255,.3);font-family:monospace;letter-spacing:.05em}
+
+.mem-nav-section{font-size:.56rem;font-weight:700;text-transform:uppercase;letter-spacing:.18em;color:rgba(255,255,255,.25);padding:16px 20px 6px}
+.mem-nav{display:flex;flex-direction:column;padding:8px 12px;flex:1;gap:2px}
+.mem-nav-item{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:var(--r);font-size:.79rem;font-weight:600;color:rgba(255,255,255,.58);transition:all var(--ease);position:relative;text-align:left;border:1px solid transparent}
+.mem-nav-item:hover{color:#fff;background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.06)}
+.mem-nav-item.active{color:#fff;background:rgba(29,78,216,.35);border-color:rgba(29,78,216,.5)}
+.mem-nav-item.active::before{content:'';position:absolute;left:-12px;top:6px;bottom:6px;width:3px;background:var(--crimson);border-radius:0 2px 2px 0}
+.mem-nav-item svg{flex-shrink:0;opacity:.8}
+.mem-nav-item.active svg{opacity:1}
+.mem-nav-badge{background:var(--crimson);color:#fff;font-size:.6rem;font-weight:700;padding:2px 7px;border-radius:50px;margin-left:auto;animation:pulse-badge 2s ease-in-out infinite}
+@keyframes pulse-badge{0%,100%{opacity:1}50%{opacity:.7}}
+
+.mem-sidebar-footer{padding:12px;border-top:1px solid rgba(255,255,255,.07);flex-shrink:0}
+.mem-logout-btn{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border-radius:var(--r);font-size:.79rem;font-weight:600;color:rgba(255,255,255,.4);transition:all var(--ease)}
+.mem-logout-btn:hover{color:#fff;background:rgba(190,18,60,.2)}
+
+/* ── MAIN AREA ── */
+.mem-main{margin-left:var(--sidebar);flex:1;min-height:100vh;display:flex;flex-direction:column;background:var(--bg)}
+
+/* ── TOPBAR ── */
+.mem-topbar{position:sticky;top:0;z-index:200;background:var(--white);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:16px;padding:0 28px;height:var(--topbar);box-shadow:0 1px 4px rgba(15,23,36,.06)}
+.mem-menu-tog{color:var(--t600);display:none;padding:6px;border-radius:var(--r);transition:background var(--ease)}
+.mem-menu-tog:hover{background:var(--border-lt)}
+.mem-topbar-left{flex:1;display:flex;align-items:center;gap:10px}
+.mem-topbar-title{font-family:var(--fd);font-size:1.15rem;font-weight:700;color:var(--navy-dark)}
+.mem-topbar-right{display:flex;align-items:center;gap:12px}
+.mem-topbar-user{display:flex;align-items:center;gap:8px;font-size:.78rem;color:var(--t600);padding:6px 10px;background:var(--bg);border-radius:50px;border:1px solid var(--border)}
+.mem-topbar-user strong{color:var(--t900)}
+.mem-topbar-avatar{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--navy-dark),var(--navy-mid));color:#fff;font-size:.72rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+
+/* ── PAGES ── */
+.mem-page{display:none;padding:28px;animation:mem-fadein .2s ease}
+.mem-page.active{display:block}
+@keyframes mem-fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.mem-page-header{margin-bottom:24px}
+.mem-page-header h2{font-family:var(--fd);font-size:2rem;font-weight:700;color:var(--navy-dark);margin-bottom:4px}
+.mem-page-header p{font-size:.86rem;color:var(--t600)}
+
+/* ── CARDS ── */
+.mem-card{background:var(--white);border-radius:var(--rl);border:1px solid var(--border);box-shadow:var(--sh0);overflow:hidden;margin-bottom:18px;transition:box-shadow var(--ease)}
+.mem-card:hover{box-shadow:var(--sh1)}
+.mem-card-head{padding:16px 22px;border-bottom:1px solid var(--border-lt);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.mem-card-head h4{font-family:var(--fd);font-size:1.08rem;font-weight:700;color:var(--navy-dark)}
+
+/* ── KPI GRID ── */
+.mem-kpi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px;margin-bottom:22px}
+.mem-kpi{background:var(--white);border-radius:var(--rl);padding:20px 18px;border:1px solid var(--border);box-shadow:var(--sh0);display:flex;align-items:center;gap:14px;transition:transform var(--ease),box-shadow var(--ease);position:relative;overflow:hidden}
+.mem-kpi:hover{transform:translateY(-2px);box-shadow:var(--sh2)}
+.mem-kpi::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px}
+.mem-kpi-blue::after  {background:linear-gradient(90deg,var(--navy-dark),var(--navy-mid))}
+.mem-kpi-green::after {background:linear-gradient(90deg,#166534,var(--green))}
+.mem-kpi-red::after   {background:linear-gradient(90deg,#9f1239,var(--crimson))}
+.mem-kpi-amber::after {background:linear-gradient(90deg,#92400e,var(--amber))}
+.mem-kpi-icon{width:44px;height:44px;border-radius:var(--rl);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#fff}
+.mem-kpi-blue  .mem-kpi-icon{background:linear-gradient(135deg,var(--navy-dark),var(--navy-mid))}
+.mem-kpi-green .mem-kpi-icon{background:linear-gradient(135deg,#166534,var(--green))}
+.mem-kpi-red   .mem-kpi-icon{background:linear-gradient(135deg,#9f1239,var(--crimson))}
+.mem-kpi-amber .mem-kpi-icon{background:linear-gradient(135deg,#92400e,var(--amber))}
+.mem-kpi-n{display:block;font-family:var(--fd);font-size:1.7rem;font-weight:700;color:var(--navy-dark);line-height:1}
+.mem-kpi-l{font-size:.66rem;color:var(--t400);margin-top:4px;display:block;font-weight:600;letter-spacing:.04em}
+
+/* ── STATUS PILLS ── */
+.mem-pill{padding:3px 10px;border-radius:50px;font-size:.68rem;font-weight:700;white-space:nowrap;display:inline-block}
+.mem-pill-green {background:#dcfce7;color:#166534}
+.mem-pill-red   {background:#ffe4e6;color:#9f1239}
+.mem-pill-amber {background:#fef3c7;color:#92400e}
+.mem-pill-blue  {background:#dbeafe;color:#1e3a8a}
+.mem-pill-purple{background:#ede9fe;color:#5b21b6}
+.mem-pill-gray  {background:var(--border-lt);color:var(--t600)}
+
+/* ── ATTENDANCE BAR ── */
+.mem-att-bar-wrap{margin:8px 0 4px}
+.mem-att-bar{height:8px;background:var(--border-lt);border-radius:50px;overflow:hidden}
+.mem-att-bar-fill{height:100%;border-radius:50px;transition:width .8s ease}
+
+/* ── SESSION CARD ── */
+.mem-session-card{background:linear-gradient(135deg,var(--navy-dark),var(--navy-mid));color:#fff;border-radius:var(--rl);padding:22px;position:relative;overflow:hidden;margin-bottom:18px}
+.mem-session-card::after{content:'';position:absolute;top:-30px;right:-30px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.06)}
+.mem-session-type{font-size:.62rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em;opacity:.6;margin-bottom:4px;position:relative;z-index:1}
+.mem-session-title{font-family:var(--fd);font-size:1.4rem;font-weight:700;margin-bottom:6px;position:relative;z-index:1}
+.mem-session-meta{font-size:.8rem;opacity:.7;position:relative;z-index:1}
+
+/* ── STATUS CHIPS ── */
+.mem-status{border-radius:var(--r);padding:14px 16px;font-size:.86rem;font-weight:600;display:flex;align-items:center;gap:10px;margin-top:14px}
+.mem-status-present{background:#f0fdf4;border:1px solid #bbf7d0;color:#166534}
+.mem-status-pending{background:#fefce8;border:1px solid #fde047;color:#854d0e}
+.mem-status-pending .mem-pulse{width:8px;height:8px;border-radius:50%;background:#eab308;flex-shrink:0;animation:mem-pulse 1.6s infinite}
+@keyframes mem-pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.mem-status-closed{background:#fef2f2;border:1px solid #fecaca;color:#9f1239}
+.mem-status-soon{background:#fffbeb;border:1px solid #fde68a;color:#92400e}
+
+/* ── CODE ENTRY ── */
+.mem-code-label{font-size:.8rem;color:var(--t600);margin-bottom:12px;font-weight:500}
+.mem-code-row{display:flex;gap:8px;margin-bottom:12px}
+.mem-code-box{flex:1;height:56px;text-align:center;font-size:1.6rem;font-weight:700;color:var(--navy);border:2px solid var(--border);border-radius:12px;font-family:var(--fb);background:var(--bg);transition:border-color var(--ease),transform .15s}
+.mem-code-box:focus{outline:none;border-color:var(--navy-mid);background:var(--white);transform:scale(1.06);box-shadow:0 4px 12px rgba(30,58,138,.12)}
+.mem-code-err{font-size:.78rem;color:var(--crimson);min-height:16px;margin:4px 0}
+.mem-code-submit{width:100%;padding:13px;background:linear-gradient(135deg,var(--navy-dark),var(--navy-mid));color:#fff;border:none;border-radius:var(--r);font-family:var(--fb);font-size:.84rem;font-weight:700;cursor:pointer;transition:all .3s;letter-spacing:.04em;margin-top:4px}
+.mem-code-submit:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(30,58,138,.3)}
+
+/* ── PAYMENT ROWS ── */
+.mem-pay-row{display:flex;align-items:center;justify-content:space-between;padding:13px 16px;background:var(--white);border:1px solid var(--border);border-radius:var(--r);transition:box-shadow var(--ease);margin-bottom:8px}
+.mem-pay-row:hover{box-shadow:0 4px 12px rgba(15,23,36,.06)}
+.mem-pay-label{font-size:.88rem;font-weight:700;color:var(--t900);margin-bottom:2px}
+.mem-pay-meta{font-size:.75rem;color:var(--t400)}
+.mem-pay-date{font-size:.74rem;color:var(--t400);margin-top:1px}
+
+/* ── ANNOUNCEMENTS ── */
+.mem-ann-card{background:var(--white);border:1px solid var(--border);border-left:4px solid var(--navy-mid);border-radius:var(--rl);padding:16px 18px;margin-bottom:12px;transition:box-shadow var(--ease)}
+.mem-ann-card:hover{box-shadow:var(--sh1)}
+.mem-ann-card.pinned{border-left-color:var(--crimson);background:#fff8f8}
+.mem-ann-pin{font-size:.6rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--crimson);margin-bottom:5px}
+.mem-ann-title{font-family:var(--fd);font-size:1.05rem;font-weight:700;color:var(--t900);margin-bottom:5px}
+.mem-ann-body{font-size:.84rem;color:var(--t600);line-height:1.75;white-space:pre-wrap}
+.mem-ann-date{font-size:.72rem;color:var(--t400);margin-top:8px;display:flex;align-items:center;gap:5px}
+
+/* ── NO SESSION STATE ── */
+.mem-no-session{text-align:center;padding:48px 20px}
+.mem-no-session svg{opacity:.25;margin:0 auto 16px;display:block}
+.mem-no-session h4{font-family:var(--fd);font-size:1.2rem;font-weight:700;color:var(--t700);margin-bottom:6px}
+.mem-no-session p{font-size:.84rem;color:var(--t400)}
+
+/* ── TOAST ── */
+.mem-toast{position:fixed;bottom:24px;right:24px;padding:12px 22px;border-radius:var(--r);font-size:.84rem;font-weight:600;color:#fff;background:var(--t900);box-shadow:var(--sh3);transform:translateY(80px);opacity:0;transition:all .35s var(--ease);z-index:9999;pointer-events:none}
+.mem-toast.show{transform:translateY(0);opacity:1}
+.mem-toast.success{background:var(--green)}
+.mem-toast.error  {background:var(--crimson)}
+
+/* ── MOBILE ── */
+@media(max-width:900px){
+  .mem-sidebar{transform:translateX(-100%)}
+  .mem-sidebar.open{transform:translateX(0)}
+  .mem-main{margin-left:0}
+  .mem-menu-tog{display:block}
+  .mem-kpi-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:480px){
+  .mem-page{padding:16px}
+  .mem-kpi-grid{grid-template-columns:1fr}
+  .mem-code-box{height:48px;font-size:1.3rem}
+}
+</style>
 </head>
 <body>
-<div class="pl-wrap">
 
-  <!-- LEFT: choir image -->
-  <div class="pl-left">
-    <div class="pl-left-bg" style="background-image:url('images/1.jpeg')"></div>
-    <div class="pl-left-overlay"></div>
-    <div class="pl-left-content">
-      <img src="images/logo.png" alt="Soh NOTED Ensemble" onerror="this.style.display='none'"/>
-      <span class="pl-left-role-badge">Member Portal</span>
-      <h1>Good singing,<br/>good fellowship.</h1>
-      <p>Sign in to mark your attendance, view announcements and track your payments.</p>
+<!-- ══════════════════════════════════
+     LOGIN SCREEN
+══════════════════════════════════ -->
+<div id="memLogin" class="mem-login-screen">
+  <div class="mem-login-card">
+    <img src="images/logo.png" alt="Soh NOTED Ensemble" class="mem-login-logo" onerror="this.style.display='none'"/>
+    <h1>Member Portal</h1>
+    <p class="mem-login-sub">Soh NOTED Ensemble &nbsp;·&nbsp; Kumasi, Ghana</p>
+
+    <div class="mem-tabs">
+      <button class="mem-tab active" data-panel="memSignInPanel">Sign In</button>
+      <button class="mem-tab" data-panel="memSetupPanel">First Time</button>
     </div>
-  </div>
 
-  <!-- RIGHT: form -->
-  <div class="pl-right">
-    <div class="pl-form-wrap">
-      <img src="images/logo.png" alt="Soh NOTED Ensemble" class="pl-form-logo" onerror="this.style.display='none'"/>
-      <h2 class="pl-form-title">Member Sign In</h2>
-      <p class="pl-form-sub">Use the Member ID and PIN issued to you by the Executive Director.</p>
-
-      <div class="pl-tabs">
-        <button class="pl-tab active" onclick="switchTab('plSignIn',this)">Sign In</button>
-        <button class="pl-tab" onclick="switchTab('plSetPin',this)">First Time</button>
-      </div>
-
-      <!-- Sign In -->
-      <div class="pl-panel active" id="plSignIn">
-        <form id="plLoginForm" novalidate autocomplete="off">
-          <div class="pl-fg">
-            <label for="plId">Member ID</label>
-            <div class="pl-input-wrap">
-              <span class="pl-input-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
-              <input type="text" id="plId" placeholder="e.g. SNE-2024-4821" autocomplete="off" required/>
-            </div>
-          </div>
-          <div class="pl-fg">
-            <label for="plPin">PIN</label>
-            <div class="pl-input-wrap">
-              <span class="pl-input-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
-              <input type="password" id="plPin" placeholder="Your PIN" maxlength="6" required/>
-              <button type="button" class="pl-eye" onclick="toggleEye('plPin')">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-              </button>
-            </div>
-          </div>
-          <div class="pl-error" id="plLoginErr"></div>
-          <button type="submit" class="pl-submit"><span>Sign In</span></button>
-        </form>
-      </div>
-
-      <!-- First Time / Set PIN -->
-      <div class="pl-panel" id="plSetPin">
-        <form id="plSetupForm" novalidate autocomplete="off">
-          <div class="pl-fg">
-            <label for="plSetupId">Member ID</label>
-            <div class="pl-input-wrap">
-              <span class="pl-input-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
-              <input type="text" id="plSetupId" placeholder="Given by the Executive Director" required/>
-            </div>
-          </div>
-          <div class="pl-fg">
-            <label for="plNewPin">Create PIN (4–6 digits)</label>
-            <div class="pl-input-wrap">
-              <span class="pl-input-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
-              <input type="password" id="plNewPin" placeholder="Choose a PIN" maxlength="6" required/>
-            </div>
-          </div>
-          <div class="pl-fg">
-            <label for="plNewPin2">Confirm PIN</label>
-            <div class="pl-input-wrap">
-              <span class="pl-input-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
-              <input type="password" id="plNewPin2" placeholder="Repeat PIN" maxlength="6" required/>
-            </div>
-          </div>
-          <div class="pl-error" id="plSetupErr"></div>
-          <button type="submit" class="pl-submit"><span>Set PIN &amp; Sign In</span></button>
-        </form>
-      </div>
-
-      <!-- Dashboard -->
-      <div class="pl-panel" id="plDashboard">
-        <div class="pl-dash-welcome">
-          <p>Welcome back</p>
-          <p class="pl-dash-name" id="plDashName">—</p>
-          <p class="pl-dash-meta" id="plDashMeta">—</p>
-        </div>
-
-        <!-- Announcements from ED -->
-        <div id="plAnnBox" style="display:none;margin-bottom:16px">
-          <p style="font-size:.64rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:#1d4ed8;margin-bottom:10px">Announcements</p>
-          <div id="plAnnList"></div>
-        </div>
-
-        <div class="pl-stats">
-          <div class="pl-stat"><span class="pl-stat-n" id="plPct">—</span><span class="pl-stat-l">Attendance</span></div>
-          <div class="pl-stat"><span class="pl-stat-n" id="plP" style="color:#15803d">0</span><span class="pl-stat-l">Present</span></div>
-          <div class="pl-stat"><span class="pl-stat-n" id="plA" style="color:#be123c">0</span><span class="pl-stat-l">Absent</span></div>
-        </div>
-
-        <!-- Today's session -->
-        <div id="plNoSes" class="pl-session-box" style="text-align:center;color:#94a3b8">
-          <p style="font-weight:600;color:#475569;margin-bottom:4px">No session today</p>
-          <p style="font-size:.8rem">Check back on your next rehearsal day.</p>
-        </div>
-        <div id="plSesBox" class="pl-session-box" style="display:none">
-          <p class="pl-session-type" id="plSesType">—</p>
-          <p class="pl-session-title" id="plSesTitle">—</p>
-          <p class="pl-session-meta" id="plSesMeta">—</p>
-          <div id="plSPresent" class="pl-status-present" style="display:none">
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-            Verified Present — director has approved your check-in
-          </div>
-          <div id="plSPending" class="pl-status-pending" style="display:none">
-            Check-in submitted — awaiting director approval
-          </div>
-          <div id="plSClosed"  class="pl-status-closed"  style="display:none">Check-in window has closed for this session.</div>
-          <div id="plSSoon"    class="pl-status-soon"    style="display:none">Check-in opens <strong id="plOpensIn">—</strong> before start.</div>
-          <div id="plSCode" style="display:none">
-            <p style="font-size:.8rem;color:#475569;margin-bottom:12px">Enter the 6-digit code from the director:</p>
-            <div class="pl-code-row" id="plCodeBoxes">
-              <input class="pl-code-box" maxlength="1" inputmode="numeric"/>
-              <input class="pl-code-box" maxlength="1" inputmode="numeric"/>
-              <input class="pl-code-box" maxlength="1" inputmode="numeric"/>
-              <input class="pl-code-box" maxlength="1" inputmode="numeric"/>
-              <input class="pl-code-box" maxlength="1" inputmode="numeric"/>
-              <input class="pl-code-box" maxlength="1" inputmode="numeric"/>
-            </div>
-            <div class="pl-error" id="plCodeErr"></div>
-            <button class="pl-code-submit" id="plCodeSubmit">Mark Me Present</button>
+    <!-- Sign In Panel -->
+    <div class="mem-panel active" id="memSignInPanel">
+      <form id="memLoginForm" novalidate autocomplete="off">
+        <div class="mem-fg">
+          <label for="memId">Member ID</label>
+          <div class="mem-input-wrap">
+            <span class="mem-input-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+            <input type="text" id="memId" placeholder="e.g. SNE-2024-4821" autocomplete="off" required/>
           </div>
         </div>
-
-        <!-- My Payments -->
-        <div class="pl-session-box" style="margin-top:2px">
-          <p class="pl-session-type" style="margin-bottom:12px">My Payments — this month</p>
-          <div id="plPayments" style="display:flex;flex-direction:column;gap:10px"></div>
+        <div class="mem-fg">
+          <label for="memPin">PIN</label>
+          <div class="mem-input-wrap">
+            <span class="mem-input-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+            <input type="password" id="memPin" placeholder="Your PIN" maxlength="6" required/>
+            <button type="button" class="mem-eye" id="memPinEye">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
         </div>
-
-        <button class="pl-sign-out" onclick="plLogout()">Sign Out</button>
-      </div>
-
-      <a href="index.html" class="pl-back">
-        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
-        Back to main website
-      </a>
+        <div class="mem-error" id="memLoginErr"></div>
+        <button type="submit" class="mem-submit-btn">
+          <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:6px"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" x2="3" y1="12" y2="12"/></svg>
+          Sign In
+        </button>
+      </form>
     </div>
-  </div>
 
+    <!-- First Time Panel -->
+    <div class="mem-panel" id="memSetupPanel">
+      <form id="memSetupForm" novalidate autocomplete="off">
+        <div class="mem-fg">
+          <label for="memSetupId">Member ID <small style="color:var(--t400);font-weight:400;text-transform:none;letter-spacing:0">— given by Executive Director</small></label>
+          <div class="mem-input-wrap">
+            <span class="mem-input-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+            <input type="text" id="memSetupId" placeholder="e.g. SNE-2024-4821" required/>
+          </div>
+        </div>
+        <div class="mem-fg">
+          <label for="memNewPin">Create PIN (4–6 digits)</label>
+          <div class="mem-input-wrap">
+            <span class="mem-input-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+            <input type="password" id="memNewPin" placeholder="Choose a PIN" maxlength="6" required/>
+          </div>
+        </div>
+        <div class="mem-fg">
+          <label for="memNewPin2">Confirm PIN</label>
+          <div class="mem-input-wrap">
+            <span class="mem-input-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+            <input type="password" id="memNewPin2" placeholder="Repeat PIN" maxlength="6" required/>
+          </div>
+        </div>
+        <div class="mem-error" id="memSetupErr"></div>
+        <button type="submit" class="mem-submit-btn">Set PIN &amp; Sign In</button>
+      </form>
+    </div>
+
+    <a href="index.html" class="mem-back">
+      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+      Back to main website
+    </a>
+  </div>
 </div>
+
+<!-- ══════════════════════════════════
+     MEMBER DASHBOARD
+══════════════════════════════════ -->
+<div id="memDash" class="mem-dash" style="display:none">
+
+  <!-- ── SIDEBAR ── -->
+  <aside class="mem-sidebar" id="memSidebar">
+    <div class="mem-sidebar-brand">
+      <img src="images/logo.png" alt="SNE" onerror="this.style.display='none'"/>
+      <div>
+        <span class="mem-brand-name">Soh NOTED</span>
+        <span class="mem-brand-tag">Member Portal</span>
+      </div>
+    </div>
+
+    <!-- Member identity -->
+    <div class="mem-id-card">
+      <div class="mem-id-avatar" id="memAvatar">?</div>
+      <p class="mem-id-name" id="memSidebarName">—</p>
+      <p class="mem-id-role" id="memSidebarRole">—</p>
+      <p class="mem-id-num" id="memSidebarId">—</p>
+    </div>
+
+    <nav class="mem-nav">
+      <span class="mem-nav-section">My Portal</span>
+      <button class="mem-nav-item active" data-page="memDashPage">
+        <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+        Overview
+      </button>
+      <button class="mem-nav-item" data-page="memAttPage">
+        <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        Attendance
+        <span class="mem-nav-badge" id="memAttBadge" style="display:none">!</span>
+      </button>
+      <button class="mem-nav-item" data-page="memPayPage">
+        <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" x2="12" y1="1" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        My Payments
+      </button>
+      <button class="mem-nav-item" data-page="memAnnPage">
+        <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 17H2a3 3 0 0 0 3-3V9a7 7 0 0 1 14 0v5a3 3 0 0 0 3 3zm-8.27 4a2 2 0 0 1-3.46 0"/></svg>
+        Announcements
+        <span class="mem-nav-badge" id="memAnnBadge" style="display:none">0</span>
+      </button>
+    </nav>
+
+    <div class="mem-sidebar-footer">
+      <button class="mem-logout-btn" id="memLogoutBtn">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+        Sign Out
+      </button>
+    </div>
+  </aside>
+
+  <!-- Mobile overlay -->
+  <div id="memOverlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:299;backdrop-filter:blur(2px)" onclick="document.getElementById('memSidebar').classList.remove('open');this.style.display='none'"></div>
+
+  <!-- ── MAIN ── -->
+  <main class="mem-main">
+    <!-- Topbar -->
+    <div class="mem-topbar">
+      <div class="mem-topbar-left">
+        <button class="mem-menu-tog" id="memMenuTog">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" x2="21" y1="12" y2="12"/><line x1="3" x2="21" y1="6" y2="6"/><line x1="3" x2="21" y1="18" y2="18"/></svg>
+        </button>
+        <div class="mem-topbar-title" id="memPageTitle">Overview</div>
+      </div>
+      <div class="mem-topbar-right">
+        <div class="mem-topbar-user">
+          <div class="mem-topbar-avatar" id="memTopAvatar">?</div>
+          <span id="memTopName">Member</span>
+        </div>
+        <a href="index.html" class="mem-submit-btn" style="padding:7px 16px;font-size:.74rem;font-weight:700;border-radius:50px;width:auto;text-decoration:none;display:inline-flex;align-items:center;gap:6px" target="_blank" rel="noopener">
+          <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
+          Main Site
+        </a>
+      </div>
+    </div>
+
+    <!-- ══ OVERVIEW PAGE ══ -->
+    <div class="mem-page active" id="memDashPage">
+      <div class="mem-page-header">
+        <h2>Welcome back, <span id="memGreetName" style="color:var(--crimson)">—</span></h2>
+        <p id="memGreetDate">—</p>
+      </div>
+
+      <!-- KPIs -->
+      <div class="mem-kpi-grid">
+        <div class="mem-kpi mem-kpi-blue">
+          <div class="mem-kpi-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+          <div><span class="mem-kpi-n" id="kpiPct">—</span><span class="mem-kpi-l">Attendance Rate</span></div>
+        </div>
+        <div class="mem-kpi mem-kpi-green">
+          <div class="mem-kpi-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <div><span class="mem-kpi-n" id="kpiPresent">0</span><span class="mem-kpi-l">Sessions Present</span></div>
+        </div>
+        <div class="mem-kpi mem-kpi-red">
+          <div class="mem-kpi-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" x2="9" y1="9" y2="15"/><line x1="9" x2="15" y1="9" y2="15"/></svg></div>
+          <div><span class="mem-kpi-n" id="kpiAbsent">0</span><span class="mem-kpi-l">Sessions Absent</span></div>
+        </div>
+        <div class="mem-kpi mem-kpi-amber">
+          <div class="mem-kpi-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" x2="12" y1="1" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+          <div><span class="mem-kpi-n" id="kpiPaid">0/4</span><span class="mem-kpi-l">Payments This Month</span></div>
+        </div>
+      </div>
+
+      <!-- Attendance progress bar -->
+      <div class="mem-card">
+        <div class="mem-card-head">
+          <h4>Attendance Progress</h4>
+          <span class="mem-pill" id="memAttStatus" style="background:#dbeafe;color:#1e3a8a">—</span>
+        </div>
+        <div style="padding:16px 22px 20px">
+          <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+            <span style="font-size:.82rem;color:var(--t600)">Overall attendance rate</span>
+            <span style="font-size:.82rem;font-weight:700;color:var(--navy)" id="attBarPct">—</span>
+          </div>
+          <div class="mem-att-bar">
+            <div class="mem-att-bar-fill" id="memAttBarFill" style="width:0%;background:linear-gradient(90deg,var(--navy),var(--navy-mid))"></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;margin-top:8px;font-size:.74rem;color:var(--t400)">
+            <span id="attBarDetail">—</span>
+            <span>Target: 70%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Today's session preview -->
+      <div class="mem-card">
+        <div class="mem-card-head">
+          <h4>Today's Session</h4>
+          <button style="font-size:.78rem;font-weight:700;color:var(--navy-mid);cursor:pointer;background:none;border:none" onclick="memGoPage('memAttPage')">Check In →</button>
+        </div>
+        <div id="ovSesContent" style="padding:20px 22px"></div>
+      </div>
+    </div>
+
+    <!-- ══ ATTENDANCE PAGE ══ -->
+    <div class="mem-page" id="memAttPage">
+      <div class="mem-page-header">
+        <h2>Attendance</h2>
+        <p>Mark your presence for today's session using the code from the director.</p>
+      </div>
+
+      <!-- Today's check-in -->
+      <div id="attTodayWrap"></div>
+
+      <!-- Attendance history -->
+      <div class="mem-card">
+        <div class="mem-card-head"><h4>Session History</h4></div>
+        <div style="padding:0">
+          <div id="attHistList"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ PAYMENTS PAGE ══ -->
+    <div class="mem-page" id="memPayPage">
+      <div class="mem-page-header">
+        <h2>My Payments</h2>
+        <p>Your payment status for the current month. Contact the finance director to update records.</p>
+      </div>
+      <div id="payPageContent"></div>
+    </div>
+
+    <!-- ══ ANNOUNCEMENTS PAGE ══ -->
+    <div class="mem-page" id="memAnnPage">
+      <div class="mem-page-header">
+        <h2>Announcements</h2>
+        <p>Messages and notices from the Executive Director.</p>
+      </div>
+      <div id="annPageContent"><p style="text-align:center;color:var(--t400);padding:48px;font-style:italic">No announcements yet.</p></div>
+    </div>
+
+  </main>
+</div>
+
+<!-- Toast -->
+<div class="mem-toast" id="memToast"></div>
+
 <script>
-// ═══════════════════════════════════════════
-// Member Portal — Soh NOTED Ensemble
-// Wrapped in DOMContentLoaded to guarantee
-// the DOM exists before any listeners attach
-// ═══════════════════════════════════════════
-document.addEventListener('DOMContentLoaded',()=>{
+document.addEventListener('DOMContentLoaded', () => {
 
-const G=k=>{try{return JSON.parse(localStorage.getItem(k))||[];}catch{return[];}};
-const S=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
-const KM='sne_m',KS='sne_s',KR='sne_r';
+const G = k => { try { return JSON.parse(localStorage.getItem(k))||[]; } catch { return []; } };
+const S = (k,v) => localStorage.setItem(k, JSON.stringify(v));
+const KM='sne_m', KS='sne_s', KR='sne_r';
 
-function hp(p){let h=0;for(let i=0;i<p.length;i++){h=Math.imul(31,h)+p.charCodeAt(i)|0;}return h.toString(16);}
+function hp(p){ let h=0; for(let i=0;i<p.length;i++){h=Math.imul(31,h)+p.charCodeAt(i)|0;} return h.toString(16); }
 
-// Seed the admin member record so the portal always
-// has at least one valid login on a fresh browser
+// Seed admin
 function seedAdmin(){
   let ms=G(KM);
   if(!ms.find(m=>m.id==='SNE-ADMIN-0001')){
@@ -186,169 +545,362 @@ function seedAdmin(){
 }
 seedAdmin();
 
-// ── Session helpers ──
-function getTodaySes(){const t=new Date().toISOString().split('T')[0];return G(KS).find(s=>s.date===t)||null;}
-function getRecord(sId,mId){return G(KR).find(r=>r.sId===sId&&r.mId===mId);}
-function setRecord(sId,mId,status){let rs=G(KR);const i=rs.findIndex(r=>r.sId===sId&&r.mId===mId);const rec={sId,mId,status,time:new Date().toISOString()};if(i>=0)rs[i]=rec;else rs.push(rec);S(KR,rs);}
-function sesTiming(s){const now=new Date();const start=new Date(s.date+'T'+s.start);const openAt=new Date(start.getTime()-s.openBefore*60000);const closeAt=new Date(start.getTime()+s.closeAfter*60000);if(now<openAt)return{status:'upcoming',openAt};if(now>closeAt)return{status:'closed'};return{status:'open'};}
-function memberStats(mId){const ss=G(KS),rs=G(KR);let p=0,a=0;ss.forEach(s=>{const r=rs.find(r=>r.sId===s.id&&r.mId===mId);if(r&&r.status==='present')p++;else a++;});const tot=ss.length;const pct=tot>0?Math.round(p/tot*100):0;return{p,a,tot,pct};}
-
-// ── UI helpers ──
-window.switchTab=function(id,btn){
-  document.querySelectorAll('.pl-tab').forEach(t=>t.classList.remove('active'));
-  document.querySelectorAll('.pl-panel').forEach(p=>p.classList.remove('active'));
-  btn.classList.add('active');
-  document.getElementById(id).classList.add('active');
-};
-window.toggleEye=function(id){const f=document.getElementById(id);f.type=f.type==='password'?'text':'password';};
-
-let CU=null;
-window.plLogout=function(){
-  if(window._plRefresh) clearInterval(window._plRefresh);
-  sessionStorage.removeItem('pl_user');
-  CU=null;
-  document.querySelectorAll('.pl-panel').forEach(p=>p.classList.remove('active'));
-  document.getElementById('plSignIn').classList.add('active');
-  document.querySelectorAll('.pl-tab').forEach((t,i)=>t.classList.toggle('active',i===0));
-  document.getElementById('plId').value='';
-  document.getElementById('plPin').value='';
-};
-
-function showDash(){
-  document.querySelectorAll('.pl-panel').forEach(p=>p.classList.remove('active'));
-  document.getElementById('plDashboard').classList.add('active');
-  document.querySelectorAll('.pl-tab').forEach(t=>t.classList.remove('active'));
-  document.getElementById('plDashName').textContent=CU.name;
-  document.getElementById('plDashMeta').textContent=CU.role+' · '+CU.voice+' · '+CU.id;
-  const st=memberStats(CU.id);
-  document.getElementById('plPct').textContent=st.pct+'%';
-  document.getElementById('plP').textContent=st.p;
-  document.getElementById('plA').textContent=st.a;
-  loadAnnouncements();
-  loadPayments();
-  loadToday();
-  // Auto-refresh every 30s to pick up admin approvals
-  if(window._plRefresh) clearInterval(window._plRefresh);
-  window._plRefresh=setInterval(()=>{loadToday();loadPayments();},30000);
+// ── Toast ──
+function toast(msg, type=''){
+  const t=document.getElementById('memToast');
+  t.textContent=msg; t.className=`mem-toast ${type} show`;
+  setTimeout(()=>t.classList.remove('show'), 3500);
 }
 
-function loadAnnouncements(){
-  let anns=[];
-  try{anns=JSON.parse(localStorage.getItem('sne_announcements')||'[]');}catch{}
-  const box=document.getElementById('plAnnBox');
-  const list=document.getElementById('plAnnList');
-  if(!anns.length){box.style.display='none';return;}
-  box.style.display='block';
-  list.innerHTML=anns.slice(0,3).map(a=>`
-    <div class="pl-ann-card ${a.pinned?'pinned':''}">
-      ${a.pinned?'<p class="pl-ann-pin">Pinned</p>':''}
-      <p class="pl-ann-title">${a.title}</p>
-      <p class="pl-ann-body">${a.body}</p>
-      <p class="pl-ann-date">${new Date(a.date).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}</p>
+// ── Helpers ──
+function fmtDate(d){ if(!d) return '—'; return new Date(d).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'}); }
+function fmtTime(d){ if(!d) return '—'; return new Date(d).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}); }
+
+// ── Session helpers ──
+function getTodaySes(){ const t=new Date().toISOString().split('T')[0]; return G(KS).find(s=>s.date===t)||null; }
+function getRecord(sId,mId){ return G(KR).find(r=>r.sId===sId&&r.mId===mId); }
+function setRecord(sId,mId,status){ let rs=G(KR); const i=rs.findIndex(r=>r.sId===sId&&r.mId===mId); const rec={sId,mId,status,time:new Date().toISOString()}; if(i>=0)rs[i]=rec; else rs.push(rec); S(KR,rs); }
+function sesTiming(s){ const now=new Date(); const start=new Date(s.date+'T'+s.start); const openAt=new Date(start.getTime()-s.openBefore*60000); const closeAt=new Date(start.getTime()+s.closeAfter*60000); if(now<openAt)return{status:'upcoming'}; if(now>closeAt)return{status:'closed'}; return{status:'open'}; }
+function memberStats(mId){ const ss=G(KS),rs=G(KR); let p=0,a=0; ss.forEach(s=>{ const r=rs.find(r=>r.sId===s.id&&r.mId===mId); if(r&&r.status==='present')p++; else a++; }); const tot=ss.length; const pct=tot>0?Math.round(p/tot*100):0; return{p,a,tot,pct}; }
+
+let CU = null;
+
+// ── Page navigation ──
+const pageTitles = { memDashPage:'Overview', memAttPage:'Attendance', memPayPage:'My Payments', memAnnPage:'Announcements' };
+
+window.memGoPage = function(pageId){
+  document.querySelectorAll('.mem-page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.mem-nav-item').forEach(b=>b.classList.remove('active'));
+  document.getElementById(pageId)?.classList.add('active');
+  document.querySelector(`[data-page="${pageId}"]`)?.classList.add('active');
+  document.getElementById('memPageTitle').textContent = pageTitles[pageId]||'';
+  document.getElementById('memSidebar').classList.remove('open');
+  const ov=document.getElementById('memOverlay'); if(ov)ov.style.display='none';
+  if(pageId==='memDashPage') loadOverview();
+  if(pageId==='memAttPage')  loadAttPage();
+  if(pageId==='memPayPage')  loadPayPage();
+  if(pageId==='memAnnPage')  loadAnnPage();
+};
+
+document.querySelectorAll('.mem-nav-item').forEach(btn=>{
+  btn.addEventListener('click', ()=>memGoPage(btn.dataset.page));
+});
+
+// Mobile menu
+document.getElementById('memMenuTog').addEventListener('click', ()=>{
+  document.getElementById('memSidebar').classList.toggle('open');
+  const ov=document.getElementById('memOverlay');
+  ov.style.display = document.getElementById('memSidebar').classList.contains('open') ? 'block' : 'none';
+});
+
+// ── Login tab switching ──
+document.querySelectorAll('.mem-tab').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('.mem-tab').forEach(t=>t.classList.remove('active'));
+    document.querySelectorAll('.mem-panel').forEach(p=>p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.panel)?.classList.add('active');
+  });
+});
+
+// PIN eye toggle
+document.getElementById('memPinEye').addEventListener('click', ()=>{
+  const f=document.getElementById('memPin'); f.type=f.type==='password'?'text':'password';
+});
+
+// ── LOGIN ──
+document.getElementById('memLoginForm').addEventListener('submit', e=>{
+  e.preventDefault();
+  const id  = document.getElementById('memId').value.trim().toUpperCase();
+  const pin = document.getElementById('memPin').value.trim();
+  const err = document.getElementById('memLoginErr');
+  err.textContent='';
+  const m = G(KM).find(m=>m.id===id);
+  if(!m){ err.textContent='Member ID not found. Contact the Executive Director.'; return; }
+  if(m.status==='inactive'){ err.textContent='Account deactivated. Contact admin.'; return; }
+  if(m.pin!==hp(pin)){ err.textContent='Incorrect PIN. Try again or contact admin.'; return; }
+  CU=m; sessionStorage.setItem('pl_user', m.id); launchDash();
+});
+
+// ── FIRST-TIME SETUP ──
+document.getElementById('memSetupForm').addEventListener('submit', e=>{
+  e.preventDefault();
+  const id   = document.getElementById('memSetupId').value.trim().toUpperCase();
+  const pin  = document.getElementById('memNewPin').value.trim();
+  const pin2 = document.getElementById('memNewPin2').value.trim();
+  const err  = document.getElementById('memSetupErr');
+  err.textContent='';
+  if(pin.length<4){ err.textContent='PIN must be at least 4 digits.'; return; }
+  if(!/^\d+$/.test(pin)){ err.textContent='PIN must be digits only.'; return; }
+  if(pin!==pin2){ err.textContent='PINs do not match.'; return; }
+  let ms=G(KM); const i=ms.findIndex(m=>m.id===id);
+  if(i<0){ err.textContent='Member ID not found. Contact the Executive Director.'; return; }
+  ms[i].pin=hp(pin); S(KM,ms); CU=ms[i]; sessionStorage.setItem('pl_user', ms[i].id); launchDash();
+});
+
+// ── LOGOUT ──
+document.getElementById('memLogoutBtn').addEventListener('click', ()=>{
+  if(window._memRefresh) clearInterval(window._memRefresh);
+  sessionStorage.removeItem('pl_user');
+  CU=null;
+  document.getElementById('memDash').style.display='none';
+  document.getElementById('memLogin').style.display='flex';
+  document.getElementById('memId').value='';
+  document.getElementById('memPin').value='';
+});
+
+// ── LAUNCH DASHBOARD ──
+function launchDash(){
+  document.getElementById('memLogin').style.display='none';
+  document.getElementById('memDash').style.display='flex';
+
+  // Sidebar identity
+  const initials = CU.name.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+  document.getElementById('memAvatar').textContent     = initials;
+  document.getElementById('memTopAvatar').textContent  = initials;
+  document.getElementById('memSidebarName').textContent= CU.name;
+  document.getElementById('memSidebarRole').textContent= CU.role||'Chorister';
+  document.getElementById('memSidebarId').textContent  = CU.id;
+  document.getElementById('memTopName').textContent    = CU.name.split(' ')[0];
+
+  // Announcement badge
+  const anns = (() => { try{ return JSON.parse(localStorage.getItem('sne_announcements')||'[]'); }catch{return[];} })();
+  const badge=document.getElementById('memAnnBadge');
+  if(anns.length>0){ badge.style.display='inline'; badge.textContent=anns.length; }
+
+  // Session badge if check-in open
+  const ses=getTodaySes();
+  if(ses){ const rec=getRecord(ses.id,CU.id); const t=sesTiming(ses); if(t.status==='open'&&!rec){ document.getElementById('memAttBadge').style.display='inline'; } }
+
+  loadOverview();
+
+  // Auto-refresh every 30s
+  if(window._memRefresh) clearInterval(window._memRefresh);
+  window._memRefresh = setInterval(()=>{ loadOverview(); const ap=document.getElementById('memAttPage'); if(ap.classList.contains('active')) loadAttPage(); }, 30000);
+}
+
+// ══════════════════════════════════════
+// OVERVIEW
+// ══════════════════════════════════════
+function loadOverview(){
+  const st = memberStats(CU.id);
+  document.getElementById('kpiPct').textContent     = st.pct+'%';
+  document.getElementById('kpiPresent').textContent = st.p;
+  document.getElementById('kpiAbsent').textContent  = st.a;
+
+  // Payments this month
+  const mo=(new Date().getMonth()+1).toString().padStart(2,'0');
+  const yr=new Date().getFullYear().toString();
+  const cats=[{key:'sne_pay_dues'},{key:'sne_pay_welfare'},{key:'sne_pay_costume'},{key:'sne_pay_trip'}];
+  const paidCount = cats.filter(c=>{ let rs=G(c.key); const rec=rs.find(r=>(r.memberId===CU.id||r.memberName===CU.name)&&r.month===mo&&r.year===yr); return rec&&rec.paid; }).length;
+  document.getElementById('kpiPaid').textContent = paidCount+'/4';
+
+  // Attendance bar
+  document.getElementById('attBarPct').textContent = st.pct+'%';
+  document.getElementById('memAttBarFill').style.width = st.pct+'%';
+  const color = st.pct>=70 ? 'linear-gradient(90deg,#166534,#15803d)' : st.pct>=40 ? 'linear-gradient(90deg,#92400e,#b45309)' : 'linear-gradient(90deg,#9f1239,#be123c)';
+  document.getElementById('memAttBarFill').style.background = color;
+  const statusEl = document.getElementById('memAttStatus');
+  if(st.pct>=70){ statusEl.textContent='Active'; statusEl.style.cssText='background:#dcfce7;color:#166534'; }
+  else if(st.pct>=40){ statusEl.textContent='At Risk'; statusEl.style.cssText='background:#fef3c7;color:#92400e'; }
+  else { statusEl.textContent='Inactive'; statusEl.style.cssText='background:#ffe4e6;color:#9f1239'; }
+  document.getElementById('attBarDetail').textContent = `${st.p} present of ${st.tot} sessions`;
+
+  // Greeting
+  const firstName = CU.name.split(' ')[0];
+  document.getElementById('memGreetName').textContent = firstName;
+  document.getElementById('memGreetDate').textContent = new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+
+  // Today session preview
+  const ses=getTodaySes();
+  const ovSes=document.getElementById('ovSesContent');
+  if(!ses){
+    ovSes.innerHTML=`<div class="mem-no-session"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg><h4>No session today</h4><p>Check back on your next rehearsal day.</p></div>`;
+  } else {
+    const rec=getRecord(ses.id,CU.id);
+    const statusHtml = rec&&rec.status==='present'
+      ? `<span class="mem-pill mem-pill-green">Verified Present</span>`
+      : rec&&rec.status==='pending'
+      ? `<span class="mem-pill mem-pill-amber">Pending Approval</span>`
+      : `<span class="mem-pill" style="background:#dbeafe;color:#1e3a8a">Not checked in</span>`;
+    ovSes.innerHTML=`<div style="padding:4px 0"><p style="font-size:.62rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--navy-mid);margin-bottom:4px">${ses.type}</p><p style="font-family:var(--fd);font-size:1.1rem;font-weight:700;color:var(--t900);margin-bottom:4px">${ses.title}</p><p style="font-size:.8rem;color:var(--t600);margin-bottom:12px">${ses.start} – ${ses.end} &nbsp;·&nbsp; ${ses.venue}</p>${statusHtml}</div>`;
+  }
+}
+
+// ══════════════════════════════════════
+// ATTENDANCE PAGE
+// ══════════════════════════════════════
+function loadAttPage(){
+  const ses = getTodaySes();
+  const wrap = document.getElementById('attTodayWrap');
+
+  if(!ses){
+    wrap.innerHTML=`<div class="mem-card"><div style="padding:40px 24px"><div class="mem-no-session"><svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg><h4>No session today</h4><p>Ask your director about the next rehearsal.</p></div></div></div>`;
+  } else {
+    const rec    = getRecord(ses.id, CU.id);
+    const timing = sesTiming(ses);
+
+    let statusBlock = '';
+    let codeBlock   = '';
+
+    if(rec&&rec.status==='present'){
+      statusBlock = `<div class="mem-status mem-status-present"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span>Verified Present — the director has approved your check-in</span></div>`;
+    } else if(rec&&rec.status==='pending'){
+      statusBlock = `<div class="mem-status mem-status-pending"><span class="mem-pulse"></span><span>Check-in submitted — awaiting director approval. This refreshes automatically.</span></div>`;
+    } else if(timing.status==='closed'){
+      statusBlock = `<div class="mem-status mem-status-closed"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg><span>Check-in window has closed for this session.</span></div>`;
+    } else if(timing.status==='upcoming'){
+      statusBlock = `<div class="mem-status mem-status-soon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>Check-in opens <strong>${ses.openBefore} minutes</strong> before the session starts.</span></div>`;
+    } else {
+      // Open — show code entry
+      codeBlock = `<div style="margin-top:16px"><p class="mem-code-label">Enter the 6-digit code announced by the director:</p><div class="mem-code-row" id="attCodeRow"><input class="mem-code-box" maxlength="1" inputmode="numeric"/><input class="mem-code-box" maxlength="1" inputmode="numeric"/><input class="mem-code-box" maxlength="1" inputmode="numeric"/><input class="mem-code-box" maxlength="1" inputmode="numeric"/><input class="mem-code-box" maxlength="1" inputmode="numeric"/><input class="mem-code-box" maxlength="1" inputmode="numeric"/></div><div class="mem-code-err" id="attCodeErr"></div><button class="mem-code-submit" id="attCodeSubmit">Mark Me Present</button></div>`;
+    }
+
+    // Hide badge once session loaded
+    document.getElementById('memAttBadge').style.display='none';
+
+    wrap.innerHTML=`
+      <div class="mem-session-card">
+        <p class="mem-session-type">${ses.type}</p>
+        <p class="mem-session-title">${ses.title}</p>
+        <p class="mem-session-meta">${ses.start} – ${ses.end} &nbsp;·&nbsp; ${ses.venue}</p>
+        ${statusBlock}
+      </div>
+      ${codeBlock ? `<div class="mem-card"><div style="padding:22px">${codeBlock}</div></div>` : ''}`;
+
+    // Wire up code boxes if shown
+    if(timing.status==='open' && !(rec&&(rec.status==='present'||rec.status==='pending'))){
+      setTimeout(()=>initCodeBoxes(ses), 50);
+    }
+  }
+
+  // Attendance history
+  const ss = G(KS).slice().sort((a,b)=>b.date.localeCompare(a.date));
+  const rs = G(KR);
+  const list = document.getElementById('attHistList');
+  if(!ss.length){
+    list.innerHTML='<p style="padding:24px;text-align:center;color:var(--t400);font-style:italic;font-size:.84rem">No sessions recorded yet.</p>';
+  } else {
+    list.innerHTML = ss.map(s=>{
+      const r=rs.find(r=>r.sId===s.id&&r.mId===CU.id);
+      const st=r?r.status:'absent';
+      const pill = st==='present'?'mem-pill-green':st==='pending'?'mem-pill-amber':'mem-pill-red';
+      const label = st==='present'?'Present':st==='pending'?'Pending':'Absent';
+      return `<div style="display:flex;align-items:center;justify-content:space-between;padding:13px 22px;border-bottom:1px solid var(--border-lt)"><div><p style="font-size:.88rem;font-weight:700;color:var(--t900);margin-bottom:2px">${s.title}</p><p style="font-size:.76rem;color:var(--t400)">${fmtDate(s.date+'T12:00:00')} &nbsp;·&nbsp; ${s.type}</p></div><span class="mem-pill ${pill}">${label}</span></div>`;
+    }).join('');
+  }
+}
+
+function initCodeBoxes(ses){
+  const boxes = document.querySelectorAll('#attCodeRow .mem-code-box');
+  if(!boxes.length) return;
+  boxes.forEach((b,i)=>{
+    b.value='';
+    b.oninput=()=>{ b.value=b.value.replace(/\D/g,''); if(b.value&&i<boxes.length-1) boxes[i+1].focus(); };
+    b.onkeydown=e=>{ if(e.key==='Backspace'&&!b.value&&i>0) boxes[i-1].focus(); };
+  });
+  boxes[0].focus();
+  const btn = document.getElementById('attCodeSubmit');
+  if(!btn) return;
+  btn.addEventListener('click', ()=>{
+    const entered = Array.from(boxes).map(b=>b.value).join('');
+    const err = document.getElementById('attCodeErr');
+    err.textContent='';
+    if(entered.length<6){ err.textContent='Enter all 6 digits.'; return; }
+    if(sesTiming(ses).status!=='open'){ err.textContent='Check-in window has closed.'; return; }
+    if(entered!==ses.code){
+      err.textContent='Wrong code. Ask the director.';
+      boxes.forEach(b=>{ b.style.borderColor='#be123c'; b.value=''; });
+      setTimeout(()=>boxes.forEach(b=>b.style.borderColor=''), 1500);
+      boxes[0].focus(); return;
+    }
+    setRecord(ses.id, CU.id, 'pending');
+    toast('Check-in submitted! Waiting for approval.', 'success');
+    loadAttPage();
+    loadOverview();
+  });
+}
+
+// ══════════════════════════════════════
+// PAYMENTS PAGE
+// ══════════════════════════════════════
+function loadPayPage(){
+  const mo  = (new Date().getMonth()+1).toString().padStart(2,'0');
+  const yr  = new Date().getFullYear().toString();
+  const mon = new Date().toLocaleString('default',{month:'long'});
+  const cats = [
+    {key:'sne_pay_dues',   label:'Monthly Dues',        defaultAmt:20, color:'#1e3a8a', pill:'mem-pill-blue'},
+    {key:'sne_pay_welfare',label:'Welfare',             defaultAmt:10, color:'#15803d', pill:'mem-pill-green'},
+    {key:'sne_pay_costume',label:'Costume',             defaultAmt:50, color:'#7c3aed', pill:'mem-pill-purple'},
+    {key:'sne_pay_trip',   label:'Trip/Transportation', defaultAmt:30, color:'#b45309', pill:'mem-pill-amber'}
+  ];
+
+  const container = document.getElementById('payPageContent');
+  let paidCount = 0;
+
+  const rows = cats.map(c=>{
+    let rs=[]; try{ rs=JSON.parse(localStorage.getItem(c.key)||'[]'); }catch{}
+    const rec = rs.find(r=>(r.memberId===CU.id||r.memberName===CU.name)&&r.month===mo&&r.year===yr);
+    const paid = rec&&rec.paid;
+    if(paid) paidCount++;
+    const dateStr = rec&&rec.paymentDate ? new Date(rec.paymentDate+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}) : rec&&rec.paidDate ? new Date(rec.paidDate).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}) : null;
+    return `<div class="mem-pay-row" style="border-left:4px solid ${c.color}">
+      <div>
+        <p class="mem-pay-label">${c.label}</p>
+        <p class="mem-pay-meta">GHS ${rec?rec.amount:c.defaultAmt} &nbsp;·&nbsp; ${mon} ${yr}</p>
+        ${dateStr?`<p class="mem-pay-date">Paid on ${dateStr}</p>`:''}
+      </div>
+      <span class="mem-pill ${c.pill}" style="${!paid?'background:#ffe4e6;color:#9f1239':''}">${paid?'Paid':'Unpaid'}</span>
+    </div>`;
+  }).join('');
+
+  container.innerHTML = `
+    <div class="mem-card" style="margin-bottom:16px">
+      <div class="mem-card-head">
+        <h4>${mon} ${yr} — Payments</h4>
+        <span class="mem-pill ${paidCount===4?'mem-pill-green':paidCount>0?'mem-pill-amber':'mem-pill-red'}">${paidCount} of 4 paid</span>
+      </div>
+      <div style="padding:16px 22px">${rows}</div>
+    </div>
+    <div class="mem-card">
+      <div style="padding:20px 22px;text-align:center">
+        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="margin:0 auto 10px;display:block"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+        <p style="font-size:.86rem;color:var(--t600)">Payments are recorded by the Finance Director.</p>
+        <p style="font-size:.8rem;color:var(--t400);margin-top:4px">If your payment shows as unpaid, contact the finance office.</p>
+      </div>
+    </div>`;
+}
+
+// ══════════════════════════════════════
+// ANNOUNCEMENTS PAGE
+// ══════════════════════════════════════
+function loadAnnPage(){
+  let anns=[]; try{ anns=JSON.parse(localStorage.getItem('sne_announcements')||'[]'); }catch{}
+  const container = document.getElementById('annPageContent');
+  if(!anns.length){
+    container.innerHTML='<div style="text-align:center;padding:60px 24px"><svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="margin:0 auto 14px;display:block"><path d="M22 17H2a3 3 0 0 0 3-3V9a7 7 0 0 1 14 0v5a3 3 0 0 0 3 3zm-8.27 4a2 2 0 0 1-3.46 0"/></svg><p style="font-family:var(--fd);font-size:1.1rem;font-weight:700;color:var(--t700);margin-bottom:6px">No announcements yet</p><p style="font-size:.84rem;color:var(--t400)">The Executive Director has not posted any announcements.</p></div>';
+    return;
+  }
+  // Sort: pinned first, then by date
+  const sorted = [...anns].sort((a,b)=>(b.pinned?1:0)-(a.pinned?1:0)||new Date(b.date)-new Date(a.date));
+  container.innerHTML = sorted.map(a=>`
+    <div class="mem-ann-card ${a.pinned?'pinned':''}">
+      ${a.pinned?'<p class="mem-ann-pin">Pinned</p>':''}
+      <p class="mem-ann-title">${a.title}</p>
+      <p class="mem-ann-body">${a.body}</p>
+      <p class="mem-ann-date">
+        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        ${new Date(a.date).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}
+        ${a.author?' &nbsp;·&nbsp; '+a.author:''}
+      </p>
     </div>`).join('');
 }
 
-function loadPayments(){
-  const month=(new Date().getMonth()+1).toString().padStart(2,'0');
-  const year=new Date().getFullYear().toString();
-  const cats=[
-    {key:'sne_pay_dues',   label:'Monthly Dues',        amount:20,color:'#1e3a8a'},
-    {key:'sne_pay_welfare',label:'Welfare',             amount:10,color:'#15803d'},
-    {key:'sne_pay_costume',label:'Costume',             amount:50,color:'#7c3aed'},
-    {key:'sne_pay_trip',   label:'Trip/Transportation', amount:30,color:'#b45309'}
-  ];
-  const container=document.getElementById('plPayments');
-  if(!container)return;
-  container.innerHTML=cats.map(c=>{
-    let rs=[];try{rs=JSON.parse(localStorage.getItem(c.key)||'[]');}catch{}
-    const rec=rs.find(r=>r.memberId===CU.id&&r.month===month&&r.year===year);
-    const paid=rec&&rec.paid;
-    return `<div class="pl-pay-row" style="border-left:3px solid ${c.color}">
-      <div>
-        <p class="pl-pay-label">${c.label}</p>
-        <p class="pl-pay-meta">GHS ${rec?rec.amount:c.amount} · ${new Date().toLocaleString('default',{month:'long'})} ${year}</p>
-      </div>
-      <span class="pl-pay-badge ${paid?'paid':'unpaid'}">${paid?'Paid':'Unpaid'}</span>
-    </div>`;
-  }).join('');
-}
-
-function loadToday(){
-  const ses=getTodaySes();
-  if(!ses){document.getElementById('plNoSes').style.display='block';document.getElementById('plSesBox').style.display='none';return;}
-  document.getElementById('plNoSes').style.display='none';
-  document.getElementById('plSesBox').style.display='block';
-  document.getElementById('plSesType').textContent=ses.type;
-  document.getElementById('plSesTitle').textContent=ses.title;
-  document.getElementById('plSesMeta').textContent=ses.start+' – '+ses.end+' · '+ses.venue;
-  ['plSPresent','plSPending','plSClosed','plSSoon','plSCode'].forEach(id=>document.getElementById(id).style.display='none');
-  const rec=getRecord(ses.id,CU.id);
-  const timing=sesTiming(ses);
-  if(rec&&rec.status==='present'){document.getElementById('plSPresent').style.display='flex';}
-  else if(rec&&rec.status==='pending'){document.getElementById('plSPending').style.display='flex';}
-  else if(timing.status==='open'){document.getElementById('plSCode').style.display='block';initCode(ses);}
-  else if(timing.status==='upcoming'){document.getElementById('plSSoon').style.display='block';document.getElementById('plOpensIn').textContent=ses.openBefore+' mins';}
-  else{document.getElementById('plSClosed').style.display='block';}
-}
-
-function initCode(ses){
-  const boxes=document.querySelectorAll('#plCodeBoxes .pl-code-box');
-  boxes.forEach((b,i)=>{
-    b.value='';
-    b.oninput=()=>{b.value=b.value.replace(/\D/g,'');if(b.value&&i<boxes.length-1)boxes[i+1].focus();};
-    b.onkeydown=e=>{if(e.key==='Backspace'&&!b.value&&i>0)boxes[i-1].focus();};
-  });
-  const btn=document.getElementById('plCodeSubmit');
-  const nb=btn.cloneNode(true);btn.parentNode.replaceChild(nb,btn);
-  nb.addEventListener('click',()=>{
-    const entered=Array.from(boxes).map(b=>b.value).join('');
-    const err=document.getElementById('plCodeErr');err.textContent='';
-    if(entered.length<6){err.textContent='Enter all 6 digits.';return;}
-    if(sesTiming(ses).status!=='open'){err.textContent='Check-in window has closed.';return;}
-    if(entered!==ses.code){
-      err.textContent='Wrong code. Ask the director.';
-      boxes.forEach(b=>{b.style.borderColor='#be123c';b.value='';});
-      setTimeout(()=>boxes.forEach(b=>b.style.borderColor=''),1500);
-      boxes[0].focus();return;
-    }
-    setRecord(ses.id,CU.id,'pending');
-    loadToday();
-  });
-}
-
-// ── LOGIN ──
-document.getElementById('plLoginForm').addEventListener('submit',e=>{
-  e.preventDefault();
-  const id=document.getElementById('plId').value.trim().toUpperCase();
-  const pin=document.getElementById('plPin').value.trim();
-  const err=document.getElementById('plLoginErr');err.textContent='';
-  const m=G(KM).find(m=>m.id===id);
-  if(!m){err.textContent='Member ID not found. Contact the Executive Director.';return;}
-  if(m.status==='inactive'){err.textContent='Account deactivated. Contact admin.';return;}
-  if(m.pin!==hp(pin)){err.textContent='Incorrect PIN. Try again or contact admin.';return;}
-  CU=m;sessionStorage.setItem('pl_user',m.id);showDash();
-});
-
-// ── FIRST-TIME PIN SETUP ──
-document.getElementById('plSetupForm').addEventListener('submit',e=>{
-  e.preventDefault();
-  const id=document.getElementById('plSetupId').value.trim().toUpperCase();
-  const pin=document.getElementById('plNewPin').value.trim();
-  const pin2=document.getElementById('plNewPin2').value.trim();
-  const err=document.getElementById('plSetupErr');err.textContent='';
-  if(pin.length<4){err.textContent='PIN must be at least 4 digits.';return;}
-  if(!/^\d+$/.test(pin)){err.textContent='PIN must be digits only.';return;}
-  if(pin!==pin2){err.textContent='PINs do not match.';return;}
-  let ms=G(KM);const i=ms.findIndex(m=>m.id===id);
-  if(i<0){err.textContent='Member ID not found. Contact the Executive Director.';return;}
-  ms[i].pin=hp(pin);S(KM,ms);CU=ms[i];sessionStorage.setItem('pl_user',ms[i].id);showDash();
-});
-
-// ── AUTO-LOGIN (safe) ──
-const sid=sessionStorage.getItem('pl_user');
+// ── Auto-login ──
+const sid = sessionStorage.getItem('pl_user');
 if(sid){
-  const m=G(KM).find(m=>m.id===sid);
-  if(m){CU=m;showDash();}
+  const m = G(KM).find(m=>m.id===sid);
+  if(m){ CU=m; launchDash(); }
 }
 
 }); // DOMContentLoaded
