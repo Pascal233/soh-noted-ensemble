@@ -626,7 +626,7 @@ input, select, textarea { font-family: var(--fb); }
 }
 
 /* Announcement items */
-.adm-ann-item{background:var(--white);border-radius:var(--rl);border:1px solid var(--border);padding:20px 22px;margin-bottom:12px;transition:box-shadow var(--adm-ease)}
+.adm-ann-item{background:var(--white);border-radius:var(--rl);border:1px solid var(--border);padding:20px 22px;margin-bottom:12px;transition:box-shadow var(--ease)}
 .adm-ann-item:hover{box-shadow:var(--sh2)}
 .adm-ann-item.pinned{border-left:4px solid var(--navy-mid);background:#fafbff}
 .adm-ann-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:10px;flex-wrap:wrap}

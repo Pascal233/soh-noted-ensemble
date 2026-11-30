@@ -121,6 +121,8 @@ function calcAmount(concertKey,type,qty){
 // ═══════════════════════════════════════════
 // LOGIN
 // ═══════════════════════════════════════════
+document.addEventListener('DOMContentLoaded',()=>{
+
 document.getElementById('adminPassToggle')?.addEventListener('click',()=>{
   const f=document.getElementById('adminPass');
   f.type=f.type==='password'?'text':'password';
@@ -161,6 +163,8 @@ document.getElementById('adminMenuTog')?.addEventListener('click',()=>{
   const overlay = document.getElementById('sidebarOverlay');
   if (overlay) overlay.style.display = document.getElementById('adminSidebar').classList.contains('open') ? 'block' : 'none';
 });
+
+}); // DOMContentLoaded
 
 // ═══════════════════════════════════════════
 // DASHBOARD INIT
@@ -307,7 +311,7 @@ function renderTickets(){
     <td><span class="adm-pill ${t.status==='paid'?'adm-pill-green':t.status==='pending'?'adm-pill-amber':'adm-pill-red'}">${cap(t.status)}</span></td>
     <td style="display:flex;gap:5px;flex-wrap:wrap">
       ${t.status!=='paid'?`<button class="adm-btn adm-btn-green adm-btn-sm" onclick="markTicketPaid('${t.ref}')">Mark Paid</button>`:''}
-      <button class="adm-btn adm-btn-sm" style="background:var(--adm-g100);color:var(--adm-t600)" onclick="deleteTicket('${t.ref}')">Delete</button>
+      <button class="adm-btn adm-btn-sm" style="background:var(--border-lt);color:var(--t600)" onclick="deleteTicket('${t.ref}')">Delete</button>
     </td>
   </tr>`).join('');
 }
@@ -588,7 +592,7 @@ function renderSessions(){
       <td><strong>${s.title}</strong></td>
       <td><span class="adm-pill adm-pill-blue">${s.type}</span></td>
       <td>${s.start}–${s.end}</td>
-      <td style="font-family:monospace;font-weight:700;letter-spacing:.15em;color:var(--adm-navy);font-size:.9rem">${s.code}</td>
+      <td style="font-family:monospace;font-weight:700;letter-spacing:.15em;color:var(--navy);font-size:.9rem">${s.code}</td>
       <td>${pc}</td>
       <td><span class="adm-pill ${sc}">${cap(t.status)}</span></td>
       <td><button class="adm-btn adm-btn-danger adm-btn-sm" onclick="deleteSession('${s.id}')">Delete</button></td>
@@ -688,9 +692,9 @@ function renderReports(){
       <td style="font-family:monospace;font-size:.74rem">${m.id}</td>
       <td><strong>${m.name}</strong></td>
       <td>${m.voice}</td>
-      <td style="color:var(--adm-green);font-weight:700">${st.p}</td>
-      <td style="color:var(--adm-amber);font-weight:700">${st.e}</td>
-      <td style="color:var(--adm-crimson);font-weight:700">${st.a}</td>
+      <td style="color:var(--green);font-weight:700">${st.p}</td>
+      <td style="color:var(--amber);font-weight:700">${st.e}</td>
+      <td style="color:var(--crimson);font-weight:700">${st.a}</td>
       <td><strong>${st.pct}%</strong></td>
       <td><span class="adm-pill ${cls}">${lbl}</span></td>
     </tr>`;
@@ -755,7 +759,7 @@ function renderMessages(){
     <div class="adm-msg-item ${m.read?'':'unread'}" onclick="openMessage('${m.id}')">
       <div class="adm-msg-avatar">${m.name?m.name[0].toUpperCase():'?'}</div>
       <div class="adm-msg-content">
-        <p class="adm-msg-name">${m.name||'—'} ${m.phone?'<span style="color:var(--adm-t400);font-weight:400">· '+m.phone+'</span>':''}</p>
+        <p class="adm-msg-name">${m.name||'—'} ${m.phone?'<span style="color:var(--t400);font-weight:400">· '+m.phone+'</span>':''}</p>
         <p class="adm-msg-subject">${cap(m.subject||'General')}</p>
         <p class="adm-msg-preview">${m.message||''}</p>
       </div>
@@ -780,7 +784,7 @@ window.openMessage=function(id){
       <p><strong>Subject:</strong> ${cap(m.subject||'General')}</p>
       <p><strong>Date:</strong> ${fmtDateTime(m.time)}</p>
     </div>
-    <div style="background:var(--adm-off);border-radius:8px;padding:14px;font-size:.9rem;line-height:1.75;color:var(--adm-t700)">
+    <div style="background:var(--bg);border-radius:8px;padding:14px;font-size:.9rem;line-height:1.75;color:var(--t700)">
       ${m.message||'(No message body)'}
     </div>`;
   document.getElementById('msgModal').classList.add('open');
@@ -794,8 +798,8 @@ function loadSettings(){
   const p=getPrices();
   const div=document.getElementById('priceSettings');
   div.innerHTML=Object.entries(p).map(([key,c])=>`
-    <div style="margin-bottom:16px;padding:14px;background:var(--adm-g50);border-radius:8px">
-      <p style="font-size:.82rem;font-weight:700;color:var(--adm-navy);margin-bottom:8px">${c.name}</p>
+    <div style="margin-bottom:16px;padding:14px;background:var(--bg);border-radius:8px">
+      <p style="font-size:.82rem;font-weight:700;color:var(--navy);margin-bottom:8px">${c.name}</p>
       <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">
         <div class="adm-fg"><label>Student</label><input type="number" data-concert="${key}" data-type="student" value="${c.student}" min="0"/></div>
         <div class="adm-fg"><label>Regular</label><input type="number" data-concert="${key}" data-type="regular" value="${c.regular}" min="0"/></div>
@@ -1043,9 +1047,3 @@ function exportAllPay(){
 }
 
 function exportDues(){ exportAllPay(); }
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
-  a.download='SNE_Dues_'+new Date().toISOString().split('T')[0]+'.csv';
-  a.click();
-  toast('Dues exported!','success');
-}

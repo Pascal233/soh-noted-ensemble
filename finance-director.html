@@ -3,70 +3,81 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>Finance Director | Soh NOTED Ensemble</title>
+<meta name="robots" content="noindex,nofollow"/>
+<title>Finance Portal | Soh NOTED Ensemble</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="css/portal.css"/>
 <style>
 /* ── Finance portal extras ── */
-.fd-dash { width:100%; }
-.fd-tabs { display:flex; gap:0; background:#f1f5f9; border-radius:10px; padding:4px; margin-bottom:24px; }
-.fd-tab  { flex:1; padding:9px 6px; border-radius:8px; font-size:.74rem; font-weight:700; color:#94a3b8; border:none; background:none; cursor:pointer; font-family:'Montserrat',sans-serif; transition:all .25s; white-space:nowrap; }
-.fd-tab.active { background:#15803d; color:#fff; }
-.fd-panel { display:none; }
-.fd-panel.active { display:block; }
+.fd-dash{width:100%}
+.fd-tabs{display:flex;gap:0;background:#f1f5f9;border-radius:50px;padding:5px;margin-bottom:24px;border:1px solid #e2e8f0}
+.fd-tab{flex:1;padding:9px 6px;border-radius:50px;font-size:.72rem;font-weight:700;color:#94a3b8;border:none;background:none;cursor:pointer;font-family:'Montserrat',sans-serif;transition:all .25s;white-space:nowrap;letter-spacing:.03em}
+.fd-tab.active{background:#15803d;color:#fff;box-shadow:0 4px 12px rgba(21,128,61,.25)}
+.fd-tab:hover:not(.active){color:#334155;background:rgba(21,128,61,.06)}
+.fd-panel{display:none}
+.fd-panel.active{display:block}
 
-.fd-kpi-row { display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin-bottom:18px; }
-.fd-kpi { background:#fff; border:1px solid #e2e8f0; border-radius:10px; padding:14px; text-align:center; }
-.fd-kpi-n { display:block; font-family:'Cormorant Garamond',serif; font-size:1.5rem; font-weight:700; line-height:1; margin-bottom:3px; }
-.fd-kpi-l { font-size:.62rem; color:#94a3b8; text-transform:uppercase; letter-spacing:.07em; }
-.fd-kpi-sub { font-size:.68rem; color:#94a3b8; margin-top:4px; }
+.fd-welcome{background:linear-gradient(135deg,#064e3b,#15803d 60%,#16a34a 100%);color:#fff;border-radius:16px;padding:22px 20px;margin-bottom:20px;position:relative;overflow:hidden}
+.fd-welcome::after{content:'';position:absolute;top:-30px;right:-30px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.07)}
+.fd-welcome-label{font-size:.62rem;text-transform:uppercase;letter-spacing:.12em;opacity:.65;margin-bottom:4px}
+.fd-welcome-name{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:700;position:relative;z-index:1}
+.fd-welcome-role{font-size:.77rem;opacity:.72;position:relative;z-index:1}
 
-.fd-section-title { font-size:.68rem; font-weight:700; text-transform:uppercase; letter-spacing:.1em; color:#334155; margin-bottom:10px; display:flex; align-items:center; justify-content:space-between; }
+.fd-kpi-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:20px}
+.fd-kpi{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:16px 12px;text-align:center;transition:box-shadow .25s,transform .25s}
+.fd-kpi:hover{box-shadow:0 4px 16px rgba(15,23,36,.08);transform:translateY(-2px)}
+.fd-kpi-n{display:block;font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:700;line-height:1;margin-bottom:4px}
+.fd-kpi-l{font-size:.62rem;color:#94a3b8;text-transform:uppercase;letter-spacing:.07em;display:block}
+.fd-kpi-sub{font-size:.68rem;color:#cbd5e1;margin-top:5px;display:block;line-height:1.4}
 
-.fd-form { background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:16px; margin-bottom:16px; }
-.fd-form-row2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
-.fd-fg { margin-bottom:12px; }
-.fd-fg label { display:block; font-size:.64rem; font-weight:700; text-transform:uppercase; letter-spacing:.09em; color:#334155; margin-bottom:5px; }
-.fd-fg input, .fd-fg select, .fd-fg textarea { width:100%; padding:9px 12px; border:1.5px solid #e2e8f0; border-radius:8px; font-family:'Montserrat',sans-serif; font-size:.84rem; color:#0f172a; background:#fff; transition:border-color .25s; }
-.fd-fg input:focus, .fd-fg select:focus, .fd-fg textarea:focus { outline:none; border-color:#15803d; box-shadow:0 0 0 3px rgba(21,128,61,.1); }
-.fd-fg textarea { resize:vertical; }
-.fd-submit { width:100%; padding:11px; background:#15803d; color:#fff; border:none; border-radius:8px; font-family:'Montserrat',sans-serif; font-size:.82rem; font-weight:700; cursor:pointer; transition:background .25s, transform .2s; }
-.fd-submit:hover { background:#166534; transform:translateY(-1px); }
-.fd-error { font-size:.76rem; color:#be123c; min-height:14px; margin:4px 0; }
+.fd-section-title{font-size:.64rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:#334155;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between}
 
-.fd-entry { background:#fff; border:1px solid #e2e8f0; border-radius:8px; padding:12px 14px; margin-bottom:8px; display:flex; align-items:flex-start; justify-content:space-between; gap:10px; }
-.fd-entry-left p:first-child { font-size:.86rem; font-weight:700; color:#0f172a; margin-bottom:2px; }
-.fd-entry-left p:last-child  { font-size:.76rem; color:#94a3b8; }
-.fd-entry-amt { font-family:'Cormorant Garamond',serif; font-size:1.1rem; font-weight:700; white-space:nowrap; }
-.fd-cat-badge { display:inline-block; font-size:.64rem; font-weight:700; padding:2px 9px; border-radius:50px; margin-right:4px; }
+.fd-form{background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:18px;margin-bottom:16px}
+.fd-form-row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fd-fg{margin-bottom:14px}
+.fd-fg label{display:block;font-size:.62rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#334155;margin-bottom:7px}
+.fd-fg input,.fd-fg select,.fd-fg textarea{width:100%;padding:10px 13px;border:1.5px solid #e2e8f0;border-radius:10px;font-family:'Montserrat',sans-serif;font-size:.86rem;color:#0f172a;background:#fff;transition:border-color .25s,box-shadow .25s}
+.fd-fg input:focus,.fd-fg select:focus,.fd-fg textarea:focus{outline:none;border-color:#15803d;box-shadow:0 0 0 3px rgba(21,128,61,.1)}
+.fd-fg textarea{resize:vertical}
+.fd-submit{width:100%;padding:12px;background:#15803d;color:#fff;border:none;border-radius:12px;font-family:'Montserrat',sans-serif;font-size:.82rem;font-weight:700;cursor:pointer;transition:all .3s;letter-spacing:.04em}
+.fd-submit:hover{background:#166534;transform:translateY(-1px);box-shadow:0 8px 20px rgba(21,128,61,.3)}
+.fd-error{font-size:.76rem;color:#be123c;min-height:16px;margin:4px 0;display:flex;align-items:center;gap:5px}
+.fd-error:not(:empty)::before{content:'';display:inline-block;width:5px;height:5px;border-radius:50%;background:#be123c;flex-shrink:0}
 
-.fd-pay-row { display:flex; align-items:center; justify-content:space-between; padding:9px 0; border-bottom:1px solid #f1f5f9; }
-.fd-pay-row:last-child { border-bottom:none; }
-.fd-pay-row p { font-size:.84rem; font-weight:600; color:#0f172a; }
-.fd-pay-row small { font-size:.74rem; color:#94a3b8; }
+.fd-entry{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:13px 15px;margin-bottom:8px;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;transition:box-shadow .25s}
+.fd-entry:hover{box-shadow:0 4px 12px rgba(15,23,36,.06)}
+.fd-entry-label{font-size:.88rem;font-weight:700;color:#0f172a;margin-bottom:3px}
+.fd-entry-meta{font-size:.74rem;color:#94a3b8}
+.fd-entry-amt{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:700;white-space:nowrap;flex-shrink:0}
+.fd-cat-badge{display:inline-block;font-size:.62rem;font-weight:700;padding:2px 10px;border-radius:50px;margin-right:4px}
 
-.fd-sign-out { width:100%; padding:10px; background:transparent; color:#94a3b8; border:1.5px solid #e2e8f0; border-radius:8px; font-family:'Montserrat',sans-serif; font-size:.76rem; font-weight:600; cursor:pointer; transition:all .25s; margin-top:12px; }
-.fd-sign-out:hover { border-color:#be123c; color:#be123c; }
+.fd-pay-row{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid #f1f5f9}
+.fd-pay-row:last-child{border-bottom:none}
+.fd-pay-label{font-size:.86rem;font-weight:700;color:#0f172a;margin-bottom:1px}
+.fd-pay-count{font-size:.74rem;color:#94a3b8}
+.fd-pay-amt{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:700}
 
-.fd-empty { text-align:center; color:#94a3b8; padding:20px; font-size:.82rem; font-style:italic; }
+.fd-sign-out{width:100%;padding:11px;background:transparent;color:#94a3b8;border:1.5px solid #e2e8f0;border-radius:12px;font-family:'Montserrat',sans-serif;font-size:.78rem;font-weight:600;cursor:pointer;transition:all .25s;margin-top:14px}
+.fd-sign-out:hover{border-color:#be123c;color:#be123c;background:rgba(190,18,60,.03)}
 
-@media(max-width:480px){ .fd-kpi-row{grid-template-columns:1fr 1fr} .fd-form-row2{grid-template-columns:1fr} }
+.fd-empty{text-align:center;color:#94a3b8;padding:24px 20px;font-size:.82rem;font-style:italic}
+
+@media(max-width:480px){.fd-kpi-row{grid-template-columns:1fr 1fr}.fd-form-row2{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-
 <div class="pl-wrap">
 
   <!-- LEFT: choir image -->
   <div class="pl-left">
     <div class="pl-left-bg" style="background-image:url('images/2.jpeg')"></div>
-    <div class="pl-left-overlay" style="background:linear-gradient(to bottom,rgba(5,46,22,.3) 0%,rgba(5,46,22,.82) 100%)"></div>
+    <div class="pl-left-overlay" style="background:linear-gradient(160deg,rgba(5,46,22,.2) 0%,rgba(5,46,22,.55) 50%,rgba(5,46,22,.92) 100%)"></div>
     <div class="pl-left-content">
       <img src="images/logo.png" alt="Soh NOTED Ensemble" onerror="this.style.display='none'"/>
-      <span class="pl-left-role-badge" style="background:rgba(21,128,61,.25);border-color:rgba(21,128,61,.5)">Finance Director</span>
-      <h1>Finance Portal</h1>
+      <span class="pl-left-role-badge" style="background:rgba(21,128,61,.2);border-color:rgba(21,128,61,.4)">Finance Portal</span>
+      <h1>Stewardship<br/>with clarity.</h1>
       <p>Track payments, record expenses, log other income and monitor the ensemble's financial balance.</p>
     </div>
   </div>
@@ -75,8 +86,8 @@
   <div class="pl-right">
     <div class="pl-form-wrap" style="max-width:420px">
 
-      <!-- LOGIN -->
-      <div id="fdLoginPanel" style="display:block">
+      <!-- ══ LOGIN ══ -->
+      <div id="fdLoginPanel">
         <img src="images/logo.png" alt="Soh NOTED Ensemble" class="pl-form-logo" onerror="this.style.display='none'"/>
         <h2 class="pl-form-title">Finance Director</h2>
         <p class="pl-form-sub">Sign in with your Staff ID and PIN.</p>
@@ -99,7 +110,7 @@
             </div>
           </div>
           <div class="pl-error" id="fdErr"></div>
-          <button type="submit" class="pl-submit" style="background:#15803d">Sign In</button>
+          <button type="submit" class="pl-submit" style="background:linear-gradient(135deg,#064e3b,#15803d)"><span>Sign In</span></button>
         </form>
         <a href="index.html" class="pl-back">
           <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
@@ -107,223 +118,224 @@
         </a>
       </div>
 
-      <!-- DASHBOARD (after login) -->
+      <!-- ══ DASHBOARD ══ -->
       <div id="fdDashPanel" style="display:none" class="fd-dash">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
-          <div>
-            <p style="font-size:.68rem;color:#94a3b8;text-transform:uppercase;letter-spacing:.1em">Finance Portal</p>
-            <p style="font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:700;color:#0f172a" id="fdWelcome">—</p>
-          </div>
-          <button class="fd-sign-out" style="width:auto;padding:8px 16px;margin-top:0" onclick="fdLogout()">Sign Out</button>
+
+        <div class="fd-welcome">
+          <p class="fd-welcome-label">Finance Portal</p>
+          <p class="fd-welcome-name" id="fdWelcome">Finance Director</p>
+          <p class="fd-welcome-role">Soh NOTED Ensemble</p>
         </div>
 
         <!-- Tabs -->
         <div class="fd-tabs">
-          <button class="fd-tab active" onclick="fdSwitchTab('fdTabDash',this)">Dashboard</button>
-          <button class="fd-tab" onclick="fdSwitchTab('fdTabPay',this)">Payments</button>
-          <button class="fd-tab" onclick="fdSwitchTab('fdTabExp',this)">Expenses</button>
-          <button class="fd-tab" onclick="fdSwitchTab('fdTabInc',this)">Other Income</button>
+          <button class="fd-tab active" data-ftab="fdTabDash">Overview</button>
+          <button class="fd-tab" data-ftab="fdTabPay">Payments</button>
+          <button class="fd-tab" data-ftab="fdTabExp">Expenses</button>
+          <button class="fd-tab" data-ftab="fdTabInc">Other Income</button>
         </div>
 
-        <!-- ═══════ DASHBOARD TAB ═══════ -->
+        <!-- ══ OVERVIEW TAB ══ -->
         <div class="fd-panel active" id="fdTabDash">
           <div class="fd-kpi-row">
             <div class="fd-kpi">
               <span class="fd-kpi-n" id="kpiIncome" style="color:#166534">GHS 0</span>
               <span class="fd-kpi-l">Total Income</span>
-              <p class="fd-kpi-sub" id="kpiIncomeBreak">—</p>
+              <span class="fd-kpi-sub" id="kpiIncomeBreak">—</span>
             </div>
             <div class="fd-kpi">
               <span class="fd-kpi-n" id="kpiSpent" style="color:#be123c">GHS 0</span>
-              <span class="fd-kpi-l">Total Spent</span>
-              <p class="fd-kpi-sub" id="kpiSpentBreak">—</p>
+              <span class="fd-kpi-l">Total Expenses</span>
+              <span class="fd-kpi-sub" id="kpiSpentBreak">All time</span>
             </div>
             <div class="fd-kpi">
               <span class="fd-kpi-n" id="kpiBalance">GHS 0</span>
               <span class="fd-kpi-l">Balance</span>
-              <p class="fd-kpi-sub">Income − Expenses</p>
+              <span class="fd-kpi-sub">Income − Expenses</span>
             </div>
           </div>
-
-          <!-- Recent activity -->
-          <p class="fd-section-title">Recent Activity</p>
-          <div id="fdRecentList"><p class="fd-empty">No entries yet.</p></div>
+          <p class="fd-section-title">Recent Activity <span id="fdActCount" style="font-size:.7rem;color:#94a3b8;text-transform:none;letter-spacing:0"></span></p>
+          <div id="fdRecentList"><p class="fd-empty">No activity recorded yet.</p></div>
         </div>
 
-        <!-- ═══════ PAYMENTS TAB ═══════ -->
+        <!-- ══ PAYMENTS TAB ══ -->
         <div class="fd-panel" id="fdTabPay">
-          <p class="fd-section-title">Member Payments <span id="fdPayTotal" style="color:#166534">GHS 0</span></p>
-          <div id="fdPayList"><p class="fd-empty">No payments recorded yet.</p></div>
+          <p class="fd-section-title">Member Payments <span id="fdPayTotal" style="color:#166534;font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:700;text-transform:none;letter-spacing:0">GHS 0</span></p>
+          <div class="fd-form" id="fdPayList"><p class="fd-empty">No payments recorded yet.</p></div>
         </div>
 
-        <!-- ═══════ EXPENSES TAB ═══════ -->
+        <!-- ══ EXPENSES TAB ══ -->
         <div class="fd-panel" id="fdTabExp">
-          <p class="fd-section-title">Record Expense <span></span></p>
-
+          <p class="fd-section-title">Record Expense</p>
           <div class="fd-form">
             <div class="fd-form-row2">
-              <div class="fd-fg">
-                <label>Date &amp; Time</label>
-                <input type="datetime-local" id="expDate"/>
-              </div>
-              <div class="fd-fg">
-                <label>Category</label>
+              <div class="fd-fg"><label>Date &amp; Time</label><input type="datetime-local" id="expDate"/></div>
+              <div class="fd-fg"><label>Category</label>
                 <select id="expCat">
                   <option value="">Select category</option>
-                  <option value="Dues">Dues</option>
-                  <option value="Program Tickets">Program Tickets</option>
-                  <option value="Welfare">Welfare</option>
-                  <option value="Costume">Costume</option>
-                  <option value="Trip/Transportation">Trip/Transportation</option>
-                  <option value="Other">Other</option>
+                  <option>Dues</option>
+                  <option>Program Tickets</option>
+                  <option>Welfare</option>
+                  <option>Costume</option>
+                  <option>Trip/Transportation</option>
+                  <option>Other</option>
                 </select>
               </div>
             </div>
-            <div class="fd-fg">
-              <label>Amount (GHS)</label>
-              <input type="number" id="expAmount" placeholder="0.00" min="0" step="0.01"/>
-            </div>
-            <div class="fd-fg">
-              <label>Description (what was it spent on?)</label>
-              <textarea id="expNote" rows="2" placeholder="e.g. Transport for 3 members to Accra concert"></textarea>
-            </div>
+            <div class="fd-fg"><label>Amount (GHS)</label><input type="number" id="expAmount" placeholder="0.00" min="0" step="0.01"/></div>
+            <div class="fd-fg"><label>Description</label><textarea id="expNote" rows="2" placeholder="e.g. Transport for 3 members to Accra concert"></textarea></div>
             <div class="fd-error" id="expErr"></div>
-            <button class="fd-submit" onclick="saveExpense()">Save Expense</button>
+            <button type="button" class="fd-submit" id="saveExpBtn">Save Expense</button>
           </div>
-
-          <p class="fd-section-title">All Expenses <span id="fdExpTotal" style="color:#be123c">GHS 0</span></p>
+          <p class="fd-section-title">All Expenses <span id="fdExpTotal" style="color:#be123c;font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:700;text-transform:none;letter-spacing:0">GHS 0</span></p>
           <div id="fdExpList"><p class="fd-empty">No expenses recorded yet.</p></div>
         </div>
 
-        <!-- ═══════ OTHER INCOME TAB ═══════ -->
+        <!-- ══ OTHER INCOME TAB ══ -->
         <div class="fd-panel" id="fdTabInc">
-          <p class="fd-section-title">Record Other Income <span></span></p>
-
+          <p class="fd-section-title">Record Other Income</p>
           <div class="fd-form">
             <div class="fd-form-row2">
-              <div class="fd-fg">
-                <label>Date &amp; Time Received</label>
-                <input type="datetime-local" id="incDate"/>
-              </div>
-              <div class="fd-fg">
-                <label>Source / Type</label>
+              <div class="fd-fg"><label>Date &amp; Time Received</label><input type="datetime-local" id="incDate"/></div>
+              <div class="fd-fg"><label>Source / Type</label>
                 <select id="incType">
                   <option value="">Select type</option>
-                  <option value="Donation">Donation</option>
-                  <option value="Offering">Offering</option>
-                  <option value="Sponsorship">Sponsorship</option>
-                  <option value="Fundraising">Fundraising</option>
-                  <option value="Other">Other</option>
+                  <option>Donation</option>
+                  <option>Offering</option>
+                  <option>Sponsorship</option>
+                  <option>Fundraising</option>
+                  <option>Other</option>
                 </select>
               </div>
             </div>
-            <div class="fd-fg">
-              <label>Amount (GHS)</label>
-              <input type="number" id="incAmount" placeholder="0.00" min="0" step="0.01"/>
-            </div>
-            <div class="fd-fg">
-              <label>Received from</label>
-              <input type="text" id="incFrom" placeholder="Name of donor, organisation or event"/>
-            </div>
+            <div class="fd-fg"><label>Amount (GHS)</label><input type="number" id="incAmount" placeholder="0.00" min="0" step="0.01"/></div>
+            <div class="fd-fg"><label>Received from</label><input type="text" id="incFrom" placeholder="Name of donor, organisation or event"/></div>
             <div class="fd-error" id="incErr"></div>
-            <button class="fd-submit" onclick="saveIncome()">Save Income</button>
+            <button type="button" class="fd-submit" id="saveIncBtn" style="background:#15803d">Save Income</button>
           </div>
-
-          <p class="fd-section-title">All Other Income <span id="fdIncTotal" style="color:#166534">GHS 0</span></p>
+          <p class="fd-section-title">All Other Income <span id="fdIncTotal" style="color:#166534;font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:700;text-transform:none;letter-spacing:0">GHS 0</span></p>
           <div id="fdIncList"><p class="fd-empty">No other income recorded yet.</p></div>
         </div>
 
+        <button class="fd-sign-out" id="fdSignOut">Sign Out</button>
       </div><!-- /fdDashPanel -->
+
+      <!-- Back link (login screen only) -->
+      <a href="index.html" class="pl-back" id="fdBackLink" style="display:none">
+        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        Back to main website
+      </a>
 
     </div>
   </div>
 </div>
 
 <script>
+// ═══════════════════════════════════════════
+// Finance Portal — Soh NOTED Ensemble
+// All logic inside DOMContentLoaded for safety
+// ═══════════════════════════════════════════
+document.addEventListener('DOMContentLoaded', () => {
+
 // ── Storage ──
 const G  = k => { try { return JSON.parse(localStorage.getItem(k))||[]; } catch { return []; } };
 const S  = (k,v) => localStorage.setItem(k, JSON.stringify(v));
-const GO = k => { try { return JSON.parse(localStorage.getItem(k))||{}; } catch { return {}; } };
 
-// ── Payment category keys (must match admin.js) ──
+// ── Payment category keys ──
 const PAY_CATS = {
   dues:    { key:'sne_pay_dues',    label:'Monthly Dues',        color:'#1e3a8a' },
   welfare: { key:'sne_pay_welfare', label:'Welfare',             color:'#15803d' },
   costume: { key:'sne_pay_costume', label:'Costume',             color:'#7c3aed' },
   trip:    { key:'sne_pay_trip',    label:'Trip/Transportation', color:'#b45309' }
 };
-
-// ── Expense key ──
 const K_EXP = 'sne_fin_expenses';
 const K_INC = 'sne_fin_income';
 
 // ── Hash ──
 function hp(p){ let h=0; for(let i=0;i<p.length;i++){h=Math.imul(31,h)+p.charCodeAt(i)|0;} return h.toString(16); }
-function toggleEye(id){ const f=document.getElementById(id); f.type=f.type==='password'?'text':'password'; }
 
-// ── Allowed Staff IDs with their roles ──
-// Admin or Treasurer or Finance Director role, OR the hardcoded FIN-001
+// ── Eye toggle ──
+window.toggleEye = function(id){ const f=document.getElementById(id); f.type=f.type==='password'?'text':'password'; };
+
+// ── Finance access check ──
 function canAccessFinance(m){ return m.isAdmin || m.role==='Treasurer' || m.role==='Finance Director'; }
-function checkHardcoded(id, pin){ return id==='FIN-001' && hp(pin)===hp('3333'); }
 
 let CU = null;
 
-function fdLogout(){
-  sessionStorage.removeItem('fd_user');
-  CU = null;
+// ── Show / hide panels ──
+function showLoginPanel(){
   document.getElementById('fdLoginPanel').style.display = 'block';
   document.getElementById('fdDashPanel').style.display  = 'none';
 }
-
-function fdSwitchTab(id, btn){
-  document.querySelectorAll('.fd-tab').forEach(t=>t.classList.remove('active'));
-  document.querySelectorAll('.fd-panel').forEach(p=>p.classList.remove('active'));
-  btn.classList.add('active');
-  document.getElementById(id)?.classList.add('active');
-  if(id==='fdTabDash') renderDashboard();
-  if(id==='fdTabPay')  renderPayments();
-  if(id==='fdTabExp')  renderExpenses();
-  if(id==='fdTabInc')  renderOtherIncome();
-}
-
-function showDash(name){
+function showDashPanel(name){
   document.getElementById('fdLoginPanel').style.display = 'none';
   document.getElementById('fdDashPanel').style.display  = 'block';
-  document.getElementById('fdWelcome').textContent = name;
-  // Set default datetime to now
+  document.getElementById('fdWelcome').textContent = name || 'Finance Director';
+  // Set datetime defaults
   const now = new Date().toISOString().slice(0,16);
-  ['expDate','incDate'].forEach(id=>{ const el=document.getElementById(id); if(el) el.value=now; });
+  const expD = document.getElementById('expDate'); if(expD && !expD.value) expD.value = now;
+  const incD = document.getElementById('incDate'); if(incD && !incD.value) incD.value = now;
   renderDashboard();
 }
 
+// ── Tab switching ──
+document.querySelectorAll('.fd-tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.fd-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.fd-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    const id = btn.dataset.ftab;
+    document.getElementById(id)?.classList.add('active');
+    if(id==='fdTabDash') renderDashboard();
+    if(id==='fdTabPay')  renderPayments();
+    if(id==='fdTabExp')  renderExpenses();
+    if(id==='fdTabInc')  renderOtherIncome();
+  });
+});
+
+// ── Sign out ──
+document.getElementById('fdSignOut').addEventListener('click', () => {
+  sessionStorage.removeItem('fd_user');
+  CU = null;
+  showLoginPanel();
+});
+
 // ── LOGIN ──
-document.getElementById('fdLoginForm').addEventListener('submit', e=>{
+document.getElementById('fdLoginForm').addEventListener('submit', e => {
   e.preventDefault();
   const id  = document.getElementById('fdId').value.trim().toUpperCase();
   const pin = document.getElementById('fdPin').value.trim();
   const err = document.getElementById('fdErr');
   err.textContent = '';
-  // Check hardcoded FIN-001
-  if(checkHardcoded(id, pin)){
+
+  // Hardcoded Finance Director account
+  if(id === 'FIN-001' && hp(pin) === hp('3333')){
     CU = { id:'FIN-001', name:'Finance Director', isAdmin:false, role:'Finance Director' };
     sessionStorage.setItem('fd_user', JSON.stringify(CU));
-    showDash('Finance Director');
+    showDashPanel('Finance Director');
     return;
   }
-  // Check sne_m members
-  const m = G('sne_m').find(m=>m.id===id);
-  if(!m){ err.textContent='Staff ID not found. Contact the Executive Director.'; return; }
-  if(m.status==='inactive'){ err.textContent='Account deactivated.'; return; }
-  if(m.pin!==hp(pin)){ err.textContent='Incorrect PIN.'; return; }
-  if(!canAccessFinance(m)){ err.textContent='You do not have Finance Director access.'; return; }
+
+  // Check member list
+  const m = G('sne_m').find(m => m.id === id);
+  if(!m){ err.textContent = 'Staff ID not found. Contact the Executive Director.'; return; }
+  if(m.status === 'inactive'){ err.textContent = 'Account deactivated. Contact admin.'; return; }
+  if(m.pin !== hp(pin)){ err.textContent = 'Incorrect PIN. Try again.'; return; }
+  if(!canAccessFinance(m)){ err.textContent = 'You do not have Finance Director access.'; return; }
   CU = m;
   sessionStorage.setItem('fd_user', JSON.stringify(CU));
-  showDash(m.name);
+  showDashPanel(m.name);
 });
 
-// ── Auto-login ──
+// ── Auto-login (safe, inside DOMContentLoaded) ──
 const saved = sessionStorage.getItem('fd_user');
-if(saved){ try{ CU=JSON.parse(saved); showDash(CU.name); } catch{} }
+if(saved){
+  try{
+    CU = JSON.parse(saved);
+    if(CU && CU.id) showDashPanel(CU.name || 'Finance Director');
+    else { CU = null; sessionStorage.removeItem('fd_user'); }
+  } catch { CU = null; sessionStorage.removeItem('fd_user'); }
+}
 
 // ── Helpers ──
 function fmt(n){ return 'GHS '+(n||0).toLocaleString('en-GH',{minimumFractionDigits:2,maximumFractionDigits:2}); }
@@ -332,49 +344,45 @@ function catBadge(cat, color){ return `<span class="fd-cat-badge" style="backgro
 
 // ── Calculate totals ──
 function getTotals(){
-  // Member payments
-  const month = (new Date().getMonth()+1).toString().padStart(2,'0');
-  const year  = new Date().getFullYear().toString();
   let memberIncome = 0;
-  Object.values(PAY_CATS).forEach(c=>{
-    const rs = G(c.key);
-    rs.filter(r=>r.paid).forEach(r=>{ memberIncome += (r.amount||0); });
+  Object.values(PAY_CATS).forEach(c => {
+    G(c.key).filter(r => r.paid).forEach(r => { memberIncome += (r.amount||0); });
   });
-  // Ticket revenue
-  const tickets = G('sne_tickets');
-  const ticketRev = tickets.filter(t=>t.status==='paid').reduce((s,t)=>s+(t.amount||0), 0);
+  const ticketRev = G('sne_tickets').filter(t=>t.status==='paid').reduce((s,t)=>s+(t.amount||0), 0);
   memberIncome += ticketRev;
-  // Other income
-  const otherInc = G(K_INC).reduce((s,r)=>s+(parseFloat(r.amount)||0), 0);
+  const otherInc  = G(K_INC).reduce((s,r)=>s+(parseFloat(r.amount)||0), 0);
   const totalIncome = memberIncome + otherInc;
-  // Expenses
-  const totalExp = G(K_EXP).reduce((s,r)=>s+(parseFloat(r.amount)||0), 0);
-  const balance  = totalIncome - totalExp;
+  const totalExp  = G(K_EXP).reduce((s,r)=>s+(parseFloat(r.amount)||0), 0);
+  const balance   = totalIncome - totalExp;
   return { memberIncome, otherInc, totalIncome, totalExp, balance };
 }
 
-// ── DASHBOARD ──
+// ── OVERVIEW ──
 function renderDashboard(){
   const { memberIncome, otherInc, totalIncome, totalExp, balance } = getTotals();
   document.getElementById('kpiIncome').textContent = fmt(totalIncome);
   document.getElementById('kpiIncomeBreak').textContent = `Members ${fmt(memberIncome)} + Other ${fmt(otherInc)}`;
   document.getElementById('kpiSpent').textContent = fmt(totalExp);
-  document.getElementById('kpiSpentBreak').textContent = `Expenses recorded`;
   const balEl = document.getElementById('kpiBalance');
   balEl.textContent = fmt(balance);
   balEl.style.color = balance < 0 ? '#be123c' : '#166534';
-  // Recent: last 5 from expenses + other income, merged and sorted
+
   const exp = G(K_EXP).map(e=>({...e,_type:'expense'}));
   const inc = G(K_INC).map(i=>({...i,_type:'income'}));
-  const all = [...exp,...inc].sort((a,b)=>new Date(b.date)-new Date(a.date)).slice(0,5);
+  const all = [...exp,...inc].sort((a,b)=>new Date(b.date)-new Date(a.date)).slice(0,6);
   const list = document.getElementById('fdRecentList');
-  if(!all.length){ list.innerHTML='<p class="fd-empty">No activity yet.</p>'; return; }
-  list.innerHTML = all.map(e=>{
+  const actEl = document.getElementById('fdActCount');
+  if(actEl) actEl.textContent = all.length ? `Last ${all.length} entries` : '';
+  if(!all.length){ list.innerHTML='<p class="fd-empty">No activity recorded yet.</p>'; return; }
+  const catColors = { Dues:'#1e3a8a','Program Tickets':'#7c3aed',Welfare:'#15803d',Costume:'#b45309','Trip/Transportation':'#0891b2',Other:'#64748b' };
+  const typeColors= { Donation:'#166534',Offering:'#1e3a8a',Sponsorship:'#7c3aed',Fundraising:'#b45309',Other:'#64748b' };
+  list.innerHTML = all.map(e => {
     const isExp = e._type==='expense';
+    const col = isExp ? (catColors[e.cat]||'#64748b') : (typeColors[e.type]||'#64748b');
     return `<div class="fd-entry">
-      <div class="fd-entry-left">
-        <p>${isExp?e.note:(e.from||'—')}</p>
-        <p>${isExp?catBadge(e.cat,'#64748b'):`${catBadge(e.type,'#166534')}`} ${fmtDT(e.date)}</p>
+      <div>
+        <p class="fd-entry-label">${isExp?(e.note||'Expense'):(e.from||'Income')}</p>
+        <p class="fd-entry-meta">${catBadge(isExp?e.cat:e.type, col)} ${fmtDT(e.date)}</p>
       </div>
       <span class="fd-entry-amt" style="color:${isExp?'#be123c':'#166534'}">${isExp?'-':'+'}${fmt(parseFloat(e.amount))}</span>
     </div>`;
@@ -385,41 +393,75 @@ function renderDashboard(){
 function renderPayments(){
   let total = 0;
   const rows = [];
-  // Ticket sales
   const tickets = G('sne_tickets').filter(t=>t.status==='paid');
-  const tickRev  = tickets.reduce((s,t)=>s+(t.amount||0),0);
-  if(tickRev>0){ rows.push({label:'Concert Ticket Sales', amount:tickRev, color:'#1e3a8a', count:tickets.length+' orders'}); total+=tickRev; }
-  // Member payment cats
-  Object.values(PAY_CATS).forEach(c=>{
+  const tickRev  = tickets.reduce((s,t)=>s+(t.amount||0), 0);
+  if(tickRev > 0){ rows.push({label:'Concert Ticket Sales', amount:tickRev, color:'#1e3a8a', count:tickets.length+' orders'}); total+=tickRev; }
+  Object.values(PAY_CATS).forEach(c => {
     const paid = G(c.key).filter(r=>r.paid);
-    const sum  = paid.reduce((s,r)=>s+(r.amount||0),0);
+    const sum  = paid.reduce((s,r)=>s+(r.amount||0), 0);
     rows.push({label:c.label, amount:sum, color:c.color, count:paid.length+' members paid'});
     total += sum;
   });
   document.getElementById('fdPayTotal').textContent = fmt(total);
   const list = document.getElementById('fdPayList');
-  if(!rows.length){ list.innerHTML='<p class="fd-empty">No payments yet.</p>'; return; }
-  list.innerHTML = rows.map(r=>`
+  if(!rows.filter(r=>r.amount>0).length){ list.innerHTML='<p class="fd-empty">No payments recorded yet.</p>'; return; }
+  list.innerHTML = rows.map(r => `
     <div class="fd-pay-row">
       <div>
-        <p>${r.label}</p>
-        <small>${r.count}</small>
+        <p class="fd-pay-label">${r.label}</p>
+        <p class="fd-pay-count">${r.count}</p>
       </div>
-      <span style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:700;color:${r.color}">${fmt(r.amount)}</span>
+      <span class="fd-pay-amt" style="color:${r.color}">${fmt(r.amount)}</span>
     </div>`).join('');
 }
 
 // ── EXPENSES ──
-function saveExpense(){
+function renderExpenses(){
+  const exps  = G(K_EXP);
+  const total = exps.reduce((s,e)=>s+(parseFloat(e.amount)||0), 0);
+  document.getElementById('fdExpTotal').textContent = fmt(total);
+  const list = document.getElementById('fdExpList');
+  if(!exps.length){ list.innerHTML='<p class="fd-empty">No expenses recorded yet.</p>'; return; }
+  const catColors = { Dues:'#1e3a8a','Program Tickets':'#7c3aed',Welfare:'#15803d',Costume:'#b45309','Trip/Transportation':'#0891b2',Other:'#64748b' };
+  list.innerHTML = exps.map(e => `
+    <div class="fd-entry">
+      <div>
+        <p class="fd-entry-label">${e.note||'—'}</p>
+        <p class="fd-entry-meta">${catBadge(e.cat, catColors[e.cat]||'#64748b')} ${fmtDT(e.date)} · <span style="color:#94a3b8">${e.recordedBy||'—'}</span></p>
+      </div>
+      <span class="fd-entry-amt" style="color:#be123c">-${fmt(parseFloat(e.amount))}</span>
+    </div>`).join('');
+}
+
+// ── OTHER INCOME ──
+function renderOtherIncome(){
+  const incs  = G(K_INC);
+  const total = incs.reduce((s,r)=>s+(parseFloat(r.amount)||0), 0);
+  document.getElementById('fdIncTotal').textContent = fmt(total);
+  const list = document.getElementById('fdIncList');
+  if(!incs.length){ list.innerHTML='<p class="fd-empty">No other income recorded yet.</p>'; return; }
+  const typeColors = { Donation:'#166534',Offering:'#1e3a8a',Sponsorship:'#7c3aed',Fundraising:'#b45309',Other:'#64748b' };
+  list.innerHTML = incs.map(r => `
+    <div class="fd-entry">
+      <div>
+        <p class="fd-entry-label">${r.from||'—'}</p>
+        <p class="fd-entry-meta">${catBadge(r.type, typeColors[r.type]||'#64748b')} ${fmtDT(r.date)} · <span style="color:#94a3b8">${r.recordedBy||'—'}</span></p>
+      </div>
+      <span class="fd-entry-amt" style="color:#166534">+${fmt(parseFloat(r.amount))}</span>
+    </div>`).join('');
+}
+
+// ── Save expense ──
+document.getElementById('saveExpBtn').addEventListener('click', () => {
   const date   = document.getElementById('expDate').value;
   const cat    = document.getElementById('expCat').value;
   const amount = parseFloat(document.getElementById('expAmount').value);
   const note   = document.getElementById('expNote').value.trim();
   const err    = document.getElementById('expErr');
   err.textContent = '';
-  if(!amount||amount<=0){ err.textContent='Please enter a valid amount.'; return; }
-  if(!note){ err.textContent='Please describe what the money was spent on.'; return; }
-  if(!cat){ err.textContent='Please select a category.'; return; }
+  if(!cat){ err.textContent = 'Please select a category.'; return; }
+  if(!amount || amount <= 0){ err.textContent = 'Please enter a valid amount.'; return; }
+  if(!note){ err.textContent = 'Please describe what the money was spent on.'; return; }
   const exps = G(K_EXP);
   exps.unshift({ id:'EXP-'+Date.now(), date:date||new Date().toISOString(), cat, amount, note, recordedBy:CU?.name||'Finance Director' });
   S(K_EXP, exps);
@@ -428,61 +470,29 @@ function saveExpense(){
   document.getElementById('expDate').value   = new Date().toISOString().slice(0,16);
   renderExpenses();
   renderDashboard();
-}
+});
 
-function renderExpenses(){
-  const exps  = G(K_EXP);
-  const total = exps.reduce((s,e)=>s+(parseFloat(e.amount)||0), 0);
-  document.getElementById('fdExpTotal').textContent = fmt(total);
-  const list = document.getElementById('fdExpList');
-  if(!exps.length){ list.innerHTML='<p class="fd-empty">No expenses recorded yet.</p>'; return; }
-  const catColors = { Dues:'#1e3a8a', 'Program Tickets':'#7c3aed', Welfare:'#15803d', Costume:'#b45309', 'Trip/Transportation':'#0891b2', Other:'#64748b' };
-  list.innerHTML = exps.map(e=>`
-    <div class="fd-entry">
-      <div class="fd-entry-left">
-        <p>${e.note}</p>
-        <p>${catBadge(e.cat, catColors[e.cat]||'#64748b')} ${fmtDT(e.date)} &nbsp;·&nbsp; <span style="color:#94a3b8">${e.recordedBy||'—'}</span></p>
-      </div>
-      <span class="fd-entry-amt" style="color:#be123c">-${fmt(parseFloat(e.amount))}</span>
-    </div>`).join('');
-}
-
-// ── OTHER INCOME ──
-function saveIncome(){
+// ── Save income ──
+document.getElementById('saveIncBtn').addEventListener('click', () => {
   const date   = document.getElementById('incDate').value;
   const type   = document.getElementById('incType').value;
   const amount = parseFloat(document.getElementById('incAmount').value);
   const from   = document.getElementById('incFrom').value.trim();
   const err    = document.getElementById('incErr');
   err.textContent = '';
-  if(!amount||amount<=0){ err.textContent='Please enter a valid amount.'; return; }
-  if(!type){ err.textContent='Please select an income type.'; return; }
+  if(!type){ err.textContent = 'Please select an income type.'; return; }
+  if(!amount || amount <= 0){ err.textContent = 'Please enter a valid amount.'; return; }
   const incs = G(K_INC);
-  incs.unshift({ id:'INC-'+Date.now(), date:date||new Date().toISOString(), type, amount, from, recordedBy:CU?.name||'Finance Director' });
+  incs.unshift({ id:'INC-'+Date.now(), date:date||new Date().toISOString(), type, amount, from:from||'—', recordedBy:CU?.name||'Finance Director' });
   S(K_INC, incs);
   document.getElementById('incAmount').value = '';
   document.getElementById('incFrom').value   = '';
   document.getElementById('incDate').value   = new Date().toISOString().slice(0,16);
   renderOtherIncome();
   renderDashboard();
-}
+});
 
-function renderOtherIncome(){
-  const incs  = G(K_INC);
-  const total = incs.reduce((s,r)=>s+(parseFloat(r.amount)||0), 0);
-  document.getElementById('fdIncTotal').textContent = fmt(total);
-  const list = document.getElementById('fdIncList');
-  if(!incs.length){ list.innerHTML='<p class="fd-empty">No other income recorded yet.</p>'; return; }
-  const typeColors = { Donation:'#166534', Offering:'#1e3a8a', Sponsorship:'#7c3aed', Fundraising:'#b45309', Other:'#64748b' };
-  list.innerHTML = incs.map(r=>`
-    <div class="fd-entry">
-      <div class="fd-entry-left">
-        <p>${r.from||'—'}</p>
-        <p>${catBadge(r.type, typeColors[r.type]||'#64748b')} ${fmtDT(r.date)} &nbsp;·&nbsp; <span style="color:#94a3b8">${r.recordedBy||'—'}</span></p>
-      </div>
-      <span class="fd-entry-amt" style="color:#166534">+${fmt(parseFloat(r.amount))}</span>
-    </div>`).join('');
-}
+}); // DOMContentLoaded
 </script>
 </body>
 </html>
