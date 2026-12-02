@@ -1247,6 +1247,44 @@ function loadFinSummary(){
   const totalIncome  = memberPayTotal + tickTotal + otherTotal;
   const netBalance   = totalIncome - expTotal;
 
+  // ── Expenses table ──
+  const expBody = document.getElementById('fsExpensesBody');
+  const expTotalLbl = document.getElementById('fsExpensesTotalLbl');
+  if(expTotalLbl) expTotalLbl.textContent = fmt(expTotal);
+  if(expBody){
+    if(!expenses.length){
+      expBody.innerHTML = '<tr><td colspan="5" class="adm-empty">No expenses recorded yet. The Finance Director records these.</td></tr>';
+    } else {
+      const expCatColors = {'Program / Event':'adm-pill-purple',Welfare:'adm-pill-green',Costume:'adm-pill-amber',Transport:'adm-pill-blue',Venue:'adm-pill-blue',Printing:'adm-pill-gray',Other:'adm-pill-gray',Dues:'adm-pill-blue','Program Tickets':'adm-pill-purple','Trip/Transportation':'adm-pill-amber'};
+      expBody.innerHTML = [...expenses].sort((a,b)=>new Date(b.date||0)-new Date(a.date||0)).map(e=>`<tr>
+        <td>${fmtDT(e.date)}</td>
+        <td><span class="adm-pill ${expCatColors[e.cat]||'adm-pill-gray'}">${e.cat||'—'}</span></td>
+        <td>${e.note||'—'}</td>
+        <td style="font-weight:700;color:#be123c">${fmt(parseFloat(e.amount)||0)}</td>
+        <td style="font-size:.8rem;color:var(--t400)">${e.recordedBy||'Finance Director'}</td>
+      </tr>`).join('');
+    }
+  }
+
+  // ── Other income table ──
+  const incBody = document.getElementById('fsOtherIncBody');
+  const incTotalLbl = document.getElementById('fsOtherIncTotalLbl');
+  if(incTotalLbl) incTotalLbl.textContent = fmt(otherTotal);
+  if(incBody){
+    if(!otherIncs.length){
+      incBody.innerHTML = '<tr><td colspan="5" class="adm-empty">No other income recorded yet. The Finance Director records these.</td></tr>';
+    } else {
+      const tcols = {Donation:'adm-pill-green',Offering:'adm-pill-blue',Sponsorship:'adm-pill-purple',Fundraising:'adm-pill-amber',Other:'adm-pill-gray'};
+      incBody.innerHTML = [...otherIncs].sort((a,b)=>new Date(b.date||0)-new Date(a.date||0)).map(r=>`<tr>
+        <td>${fmtDT(r.date)}</td>
+        <td><span class="adm-pill ${tcols[r.type]||'adm-pill-gray'}">${r.type||'—'}</span></td>
+        <td><strong>${r.from||'—'}</strong></td>
+        <td style="font-weight:700;color:#166534">${fmt(parseFloat(r.amount)||0)}</td>
+        <td style="font-size:.8rem;color:var(--t400)">${r.recordedBy||'Finance Director'}</td>
+      </tr>`).join('');
+    }
+  }
+
   // ── Update banner ──
   const incEl  = document.getElementById('fsTotalIncome');
   const incSub = document.getElementById('fsTotalIncomeSub');
@@ -1328,6 +1366,12 @@ function loadFinSummary(){
   if(expBtn) expBtn.onclick = () => {
     let csv = 'Date,Member/Source,Category,Period,Amount (GHS),Type,Recorded By\n';
     allPayRows.forEach(r=>{ csv+=`"${fmtD(r.date)}","${r.name}","${r.cat}","${r.period}",${r.amount},"${r.type}","${r.by}"\n`; });
+    csv += `\n"=== EXPENSES ===",,,,,\n`;
+    csv += 'Date,Category,Description,Amount (GHS),Recorded By\n';
+    expenses.forEach(e=>{ csv+=`"${fmtDT(e.date)}","${e.cat}","${e.note||''}",${parseFloat(e.amount)||0},"${e.recordedBy||''}"\n`; });
+    csv += `\n"=== OTHER INCOME ===",,,,,\n`;
+    csv += 'Date,Type,Received From,Amount (GHS),Recorded By\n';
+    otherIncs.forEach(r=>{ csv+=`"${fmtDT(r.date)}","${r.type}","${r.from||''}",${parseFloat(r.amount)||0},"${r.recordedBy||''}"\n`; });
     csv += `\n"TOTAL INCOME",,,,${totalIncome.toFixed(2)},,\n`;
     csv += `"TOTAL EXPENSES",,,,${expTotal.toFixed(2)},,\n`;
     csv += `"NET BALANCE",,,,${netBalance.toFixed(2)},,\n`;
