@@ -117,6 +117,10 @@
         <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" x2="12" y1="1" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
         Payments
       </button>
+      <button class="adm-nav-item" data-page="pageFinSummary">
+        <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" x2="21" y1="21" y2="21"/><line x1="8" x2="8" y1="17" y2="21"/><line x1="16" x2="16" y1="17" y2="21"/></svg>
+        Financial Summary
+      </button>
     </nav>
 
     <!-- Footer -->
@@ -599,7 +603,7 @@
       <!-- Monthly Dues -->
       <div class="adm-att-panel active" id="ptDues">
         <div class="adm-card"><div class="adm-table-wrap">
-          <table class="adm-table"><thead><tr><th>ID</th><th>Name</th><th>Voice</th><th>Amount</th><th>Status</th><th>Date Paid</th><th>Recorded By</th><th></th>Action</th></tr></thead>
+          <table class="adm-table"><thead><tr><th>ID</th><th>Name</th><th>Voice</th><th>Amount</th><th>Status</th><th>Date Paid</th><th>Recorded By</th><th> </th>Action</th></tr></thead>
           <tbody id="duesBody"><tr><td colspan="8" class="adm-empty">Click "Generate Records" to create entries for all members.</td></tr></tbody></table>
         </div></div>
       </div>
@@ -631,6 +635,91 @@
     </div>
 
   </main>
+</div>
+
+<!-- ══ FINANCIAL SUMMARY ══ -->
+<div class="adm-page" id="pageFinSummary">
+  <div class="adm-page-header">
+    <div>
+      <h2>Financial Summary</h2>
+      <p>Every source of money the ensemble has collected — total balance and full breakdown.</p>
+    </div>
+    <button class="adm-btn adm-btn-o adm-btn-sm" id="exportFinSummaryBtn">
+      <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+      Export CSV
+    </button>
+  </div>
+
+  <!-- Big balance banner -->
+  <div style="background:linear-gradient(135deg,#0f1e4a,#1e3a8a 60%,#1e40af 100%);border-radius:16px;padding:32px 36px;margin-bottom:28px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;position:relative;overflow:hidden">
+    <div style="position:absolute;top:-40px;right:-40px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.04)"></div>
+    <div>
+      <p style="font-size:.62rem;text-transform:uppercase;letter-spacing:.14em;color:rgba(255,255,255,.45);margin-bottom:6px">Total Income</p>
+      <p style="font-family:'Cormorant Garamond',serif;font-size:2.4rem;font-weight:700;color:#fff;line-height:1" id="fsTotalIncome">GHS 0</p>
+      <p style="font-size:.78rem;color:rgba(255,255,255,.4);margin-top:6px" id="fsTotalIncomeSub">All sources combined</p>
+    </div>
+    <div>
+      <p style="font-size:.62rem;text-transform:uppercase;letter-spacing:.14em;color:rgba(255,255,255,.45);margin-bottom:6px">Total Expenses</p>
+      <p style="font-family:'Cormorant Garamond',serif;font-size:2.4rem;font-weight:700;color:#fca5a5;line-height:1" id="fsTotalExpenses">GHS 0</p>
+      <p style="font-size:.78rem;color:rgba(255,255,255,.4);margin-top:6px">Recorded by Finance</p>
+    </div>
+    <div>
+      <p style="font-size:.62rem;text-transform:uppercase;letter-spacing:.14em;color:rgba(255,255,255,.45);margin-bottom:6px">Net Balance</p>
+      <p style="font-family:'Cormorant Garamond',serif;font-size:2.4rem;font-weight:700;line-height:1" id="fsNetBalance">GHS 0</p>
+      <p style="font-size:.78rem;color:rgba(255,255,255,.4);margin-top:6px">Income minus Expenses</p>
+    </div>
+  </div>
+
+  <!-- Income breakdown by source -->
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:24px">
+
+    <!-- Left: income sources -->
+    <div class="adm-card">
+      <div class="adm-card-head"><h4>Income by Source</h4></div>
+      <div id="fsIncomeBreakdown" style="padding:4px 0"></div>
+    </div>
+
+    <!-- Right: payment category totals -->
+    <div class="adm-card">
+      <div class="adm-card-head"><h4>Member Payments by Category</h4></div>
+      <div id="fsCategoryBreakdown" style="padding:4px 0"></div>
+    </div>
+  </div>
+
+  <!-- Full transaction log -->
+  <div class="adm-card">
+    <div class="adm-card-head">
+      <h4>All Payments — Full Log</h4>
+      <div style="display:flex;gap:8px">
+        <input class="adm-search" type="text" id="fsSearch" placeholder="Search member or category…" style="min-width:160px"/>
+        <select class="adm-select" id="fsCatFilter">
+          <option value="">All Categories</option>
+          <option value="dues">Monthly Dues</option>
+          <option value="welfare">Welfare</option>
+          <option value="costume">Costume</option>
+          <option value="trip">Trip/Transportation</option>
+          <option value="tickets">Concert Tickets</option>
+          <option value="other">Other Income</option>
+        </select>
+      </div>
+    </div>
+    <div class="adm-table-wrap">
+      <table class="adm-table">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Member / Source</th>
+            <th>Category</th>
+            <th>Period</th>
+            <th>Amount</th>
+            <th>Type</th>
+            <th>Recorded By</th>
+          </tr>
+        </thead>
+        <tbody id="fsFullLog"><tr><td colspan="7" class="adm-empty">No transactions yet.</td></tr></tbody>
+      </table>
+    </div>
+  </div>
 </div>
 
 <!-- Message modal -->
