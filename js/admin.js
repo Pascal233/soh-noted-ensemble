@@ -216,10 +216,19 @@ function loadOverview(){
   const members = G(KM).filter(m=>!m.isAdmin);
   const msgs    = G(KG).filter(m=>!m.read);
 
-  // KPIs
+  // Ticket KPI
   document.getElementById('kpiTickets').textContent = tickets.length;
   const rev = tickets.filter(t=>t.status==='paid').reduce((s,t)=>s+(t.amount||0),0);
   document.getElementById('kpiRevenue').textContent = 'GHS '+rev.toLocaleString();
+
+  // Member payments KPI — sum all paid records across all 4 categories
+  const PAY_KEYS = ['sne_pay_dues','sne_pay_welfare','sne_pay_costume','sne_pay_trip'];
+  const PAY_LABELS = {sne_pay_dues:'Monthly Dues',sne_pay_welfare:'Welfare',sne_pay_costume:'Costume',sne_pay_trip:'Trip/Transport'};
+  let memberPayTotal = 0;
+  PAY_KEYS.forEach(k=>{ G(k).filter(r=>r.paid).forEach(r=>{ memberPayTotal+=(r.amount||0); }); });
+  const kpiMP = document.getElementById('kpiMemberPay');
+  if(kpiMP) kpiMP.textContent = 'GHS '+memberPayTotal.toLocaleString();
+
   document.getElementById('kpiMembers').textContent = members.length;
   document.getElementById('kpiMessages').textContent = msgs.length;
   const active = members.filter(m=>memberStats(m.id).pct>=70).length;
@@ -230,7 +239,7 @@ function loadOverview(){
   if(msgs.length>0){badge.style.display='inline';badge.textContent=msgs.length;}
   else badge.style.display='none';
 
-  // Recent orders
+  // Recent ticket orders
   const tbody=document.getElementById('ovRecentOrders');
   const recent=tickets.slice(-5).reverse();
   if(!recent.length){tbody.innerHTML='<tr><td colspan="6" class="adm-empty">No orders yet.</td></tr>';}
@@ -263,6 +272,40 @@ function loadOverview(){
           ${!m.read?'<span class="adm-unread-dot"></span>':''}
         </div>
       </div>`).join('');
+  }
+
+  // Recent member payments — all Finance-recorded payments, most recent first
+  const recentPayTbody = document.getElementById('ovRecentPayments');
+  if(recentPayTbody){
+    const allPaid = [];
+    Object.entries({
+      dues:'Monthly Dues', welfare:'Welfare', costume:'Costume', trip:'Trip/Transport'
+    }).forEach(([k,label])=>{
+      G('sne_pay_'+k).filter(r=>r.paid).forEach(r=>{
+        allPaid.push({...r, _label:label, _color:PAY_CATS[k]?.color||'#1e3a8a'});
+      });
+    });
+    // Sort by paidDate descending
+    allPaid.sort((a,b)=>new Date(b.paidDate||0)-new Date(a.paidDate||0));
+    const latest = allPaid.slice(0,10);
+    if(!latest.length){
+      recentPayTbody.innerHTML='<tr><td colspan="6" class="adm-empty">No member payments recorded yet. The Finance Director records these.</td></tr>';
+    } else {
+      recentPayTbody.innerHTML = latest.map(r=>{
+        const dateStr = r.paymentDate
+          ? new Date(r.paymentDate+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})
+          : r.paidDate ? new Date(r.paidDate).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}) : '—';
+        const mo = ['','Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][parseInt(r.month)]||r.month;
+        return `<tr>
+          <td>${dateStr}</td>
+          <td><strong>${r.memberName||r.memberId||'—'}</strong></td>
+          <td><span class="adm-pill adm-pill-blue" style="background:${r._color}20;color:${r._color}">${r._label}</span></td>
+          <td style="color:var(--t400);font-size:.82rem">${mo} ${r.year||''}</td>
+          <td style="font-weight:700;color:#166534">GHS ${(r.amount||0).toLocaleString()}</td>
+          <td style="font-size:.8rem;color:var(--t400)">${r.recordedBy||'Finance Director'}</td>
+        </tr>`;
+      }).join('');
+    }
   }
 }
 
@@ -955,27 +998,78 @@ function renderPayTable(catKey){
   if(!cat) return;
   const {month, year, srch} = getPayFilter();
   const records = JSON.parse(localStorage.getItem(cat.key)||'[]');
-  let ms = G(KM).filter(m=>!m.isAdmin);
-  if(srch) ms = ms.filter(m=>m.name.toLowerCase().includes(srch)||m.id.toLowerCase().includes(srch));
   const tbody = document.getElementById(cat.bodyId);
   if(!tbody) return;
-  if(!ms.length){ tbody.innerHTML=`<tr><td colspan="7" class="adm-empty">No members yet.</td></tr>`; return; }
-  tbody.innerHTML = ms.map(m=>{
-    const rec  = records.find(r=>r.memberId===m.id&&r.month===month&&r.year===year);
+
+  // Build a combined list:
+  // 1. All registered members (from sne_m) matched to their payment record
+  // 2. Finance-recorded entries that have a memberName but may not be in sne_m
+  const ms = G(KM).filter(m=>!m.isAdmin);
+
+  // Index records by memberId for fast lookup
+  const recByMId = {};
+  const recByName = {};
+  records.filter(r=>r.month===month&&r.year===year).forEach(r=>{
+    if(r.memberId && r.memberId!=='—') recByMId[r.memberId] = r;
+    if(r.memberName) recByName[r.memberName.toLowerCase()] = r;
+  });
+
+  // Rows from member list
+  let memberRows = ms.filter(m=>{
+    if(!srch) return true;
+    return m.name.toLowerCase().includes(srch)||m.id.toLowerCase().includes(srch);
+  }).map(m=>{
+    const rec = recByMId[m.id] || recByName[m.name.toLowerCase()];
     const paid = rec&&rec.paid;
+    const dateStr = rec&&rec.paymentDate
+      ? new Date(rec.paymentDate+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'})
+      : rec&&rec.paidDate ? new Date(rec.paidDate).toLocaleDateString('en-GB',{day:'numeric',month:'short'}) : '—';
     return `<tr>
       <td style="font-family:monospace;font-size:.74rem">${m.id}</td>
       <td><strong>${m.name}</strong></td>
       <td>${m.voice}</td>
       <td>GHS ${rec?rec.amount:cat.amount}</td>
       <td><span class="adm-pill ${paid?'adm-pill-green':'adm-pill-red'}">${paid?'Paid':'Unpaid'}</span></td>
-      <td>${rec&&rec.paidDate?new Date(rec.paidDate).toLocaleDateString('en-GB',{day:'numeric',month:'short'}):'—'}</td>
+      <td>${dateStr}</td>
+      <td style="font-size:.8rem;color:var(--t400)">${rec&&rec.recordedBy?rec.recordedBy:'—'}</td>
       <td style="display:flex;gap:5px">
         ${!paid?`<button class="adm-btn adm-btn-green adm-btn-sm" onclick="markPayPaid('${catKey}','${m.id}','${month}','${year}')">Mark Paid</button>`:''}
         ${paid?`<button class="adm-btn adm-btn-sm adm-btn-o" onclick="markPayUnpaid('${catKey}','${m.id}','${month}','${year}')">Undo</button>`:''}
       </td>
     </tr>`;
-  }).join('');
+  });
+
+  // Extra rows from Finance records not in member list
+  const memberIds = new Set(ms.map(m=>m.id));
+  const memberNames = new Set(ms.map(m=>m.name.toLowerCase()));
+  const extraRows = records
+    .filter(r=>r.paid&&r.month===month&&r.year===year)
+    .filter(r=>{
+      const notInList = !memberIds.has(r.memberId) && !memberNames.has((r.memberName||'').toLowerCase());
+      if(!srch) return notInList;
+      return notInList && ((r.memberName||'').toLowerCase().includes(srch)||(r.memberId||'').toLowerCase().includes(srch));
+    })
+    .map(r=>{
+      const dateStr = r.paymentDate
+        ? new Date(r.paymentDate+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'})
+        : r.paidDate ? new Date(r.paidDate).toLocaleDateString('en-GB',{day:'numeric',month:'short'}) : '—';
+      return `<tr style="background:#f0fdf4">
+        <td style="font-family:monospace;font-size:.74rem;color:var(--t400)">${r.memberId||'—'}</td>
+        <td><strong>${r.memberName||'—'}</strong> <span style="font-size:.7rem;color:#15803d;font-style:italic">Finance entry</span></td>
+        <td style="color:var(--t400)">—</td>
+        <td>GHS ${r.amount||0}</td>
+        <td><span class="adm-pill adm-pill-green">Paid</span></td>
+        <td>${dateStr}</td>
+        <td style="font-size:.8rem;color:var(--t400)">${r.recordedBy||'Finance Director'}</td>
+        <td></td>
+      </tr>`;
+    });
+
+  if(!memberRows.length && !extraRows.length){
+    tbody.innerHTML=`<tr><td colspan="8" class="adm-empty">No members yet. Add members or click "Generate Records".</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = [...memberRows, ...extraRows].join('');
 }
 
 function renderAllPayTables(){
