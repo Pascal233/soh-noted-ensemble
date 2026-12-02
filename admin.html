@@ -569,11 +569,14 @@
     <!-- PAYMENTS PAGE -->
     <div class="adm-page" id="pageDues">
       <div class="adm-page-header">
-        <div><h2>Payments Tracker</h2><p>Track all member payments — Dues, Welfare, Costume and Trip/Transportation.</p></div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <button class="adm-btn adm-btn-o adm-btn-sm" id="genDuesBtn">Generate Records</button>
-          <button class="adm-btn adm-btn-o adm-btn-sm" id="exportDuesBtn">Export CSV</button>
+        <div>
+          <h2>Payments Tracker</h2>
+          <p>Payment records updated automatically when the Finance Director records a payment. Admin view is read-only.</p>
         </div>
+        <button class="adm-btn adm-btn-o adm-btn-sm" id="exportDuesBtn">
+          <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+          Export CSV
+        </button>
       </div>
 
       <!-- Payment category tabs -->
@@ -603,32 +606,32 @@
       <!-- Monthly Dues -->
       <div class="adm-att-panel active" id="ptDues">
         <div class="adm-card"><div class="adm-table-wrap">
-          <table class="adm-table"><thead><tr><th>ID</th><th>Name</th><th>Voice</th><th>Amount</th><th>Status</th><th>Date Paid</th><th>Recorded By</th><th> </th>Action</th></tr></thead>
-          <tbody id="duesBody"><tr><td colspan="8" class="adm-empty">Click "Generate Records" to create entries for all members.</td></tr></tbody></table>
+          <table class="adm-table"><thead><tr><th>ID</th><th>Name</th><th>Voice</th><th>Amount</th><th>Status</th><th>Date Paid</th><th>Recorded By</th></tr></thead>
+          <tbody id="duesBody"><tr><td colspan="7" class="adm-empty">No records yet. Finance Director records payments.</td></tr></tbody></table>
         </div></div>
       </div>
 
       <!-- Welfare -->
       <div class="adm-att-panel" id="ptWelfare">
         <div class="adm-card"><div class="adm-table-wrap">
-          <table class="adm-table"><thead><tr><th>ID</th><th>Name</th><th>Voice</th><th>Amount</th><th>Status</th><th>Date Paid</th><th>Recorded By</th><th>Action</th></tr></thead>
-          <tbody id="welfareBody"><tr><td colspan="8" class="adm-empty">Click "Generate Records" to create entries.</td></tr></tbody></table>
+          <table class="adm-table"><thead><tr><th>ID</th><th>Name</th><th>Voice</th><th>Amount</th><th>Status</th><th>Date Paid</th><th>Recorded By</th></tr></thead>
+          <tbody id="welfareBody"><tr><td colspan="7" class="adm-empty">No records yet. Finance Director records payments.</td></tr></tbody></table>
         </div></div>
       </div>
 
       <!-- Costume -->
       <div class="adm-att-panel" id="ptCostume">
         <div class="adm-card"><div class="adm-table-wrap">
-          <table class="adm-table"><thead><tr><th>ID</th><th>Name</th><th>Voice</th><th>Amount</th><th>Status</th><th>Date Paid</th><th>Recorded By</th><th>Action</th></tr></thead>
-          <tbody id="costumeBody"><tr><td colspan="8" class="adm-empty">Click "Generate Records" to create entries.</td></tr></tbody></table>
+          <table class="adm-table"><thead><tr><th>ID</th><th>Name</th><th>Voice</th><th>Amount</th><th>Status</th><th>Date Paid</th><th>Recorded By</th></tr></thead>
+          <tbody id="costumeBody"><tr><td colspan="7" class="adm-empty">No records yet. Finance Director records payments.</td></tr></tbody></table>
         </div></div>
       </div>
 
       <!-- Trip -->
       <div class="adm-att-panel" id="ptTrip">
         <div class="adm-card"><div class="adm-table-wrap">
-          <table class="adm-table"><thead><tr><th>ID</th><th>Name</th><th>Voice</th><th>Amount</th><th>Status</th><th>Date Paid</th><th>Recorded By</th><th>Action</th></tr></thead>
-          <tbody id="tripBody"><tr><td colspan="8" class="adm-empty">Click "Generate Records" to create entries.</td></tr></tbody></table>
+          <table class="adm-table"><thead><tr><th>ID</th><th>Name</th><th>Voice</th><th>Amount</th><th>Status</th><th>Date Paid</th><th>Recorded By</th></tr></thead>
+          <tbody id="tripBody"><tr><td colspan="7" class="adm-empty">No records yet. Finance Director records payments.</td></tr></tbody></table>
         </div></div>
       </div>
 

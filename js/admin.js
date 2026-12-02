@@ -1002,49 +1002,47 @@ function renderPayTable(catKey){
   const tbody = document.getElementById(cat.bodyId);
   if(!tbody) return;
 
-  // Build a combined list:
-  // 1. All registered members (from sne_m) matched to their payment record
-  // 2. Finance-recorded entries that have a memberName but may not be in sne_m
   const ms = G(KM).filter(m=>!m.isAdmin);
 
-  // Index records by memberId for fast lookup
-  const recByMId = {};
+  // Index records for this month/year
+  const recByMId  = {};
   const recByName = {};
   records.filter(r=>r.month===month&&r.year===year).forEach(r=>{
     if(r.memberId && r.memberId!=='—') recByMId[r.memberId] = r;
     if(r.memberName) recByName[r.memberName.toLowerCase()] = r;
   });
 
-  // Rows from member list
-  let memberRows = ms.filter(m=>{
+  // Filtered member list
+  const filtered = ms.filter(m=>{
     if(!srch) return true;
-    return m.name.toLowerCase().includes(srch)||m.id.toLowerCase().includes(srch);
-  }).map(m=>{
+    return m.name.toLowerCase().includes(srch) || m.id.toLowerCase().includes(srch);
+  });
+
+  // Rows from member list — READ ONLY, no action buttons
+  const memberRows = filtered.map(m=>{
     const rec = recByMId[m.id] || recByName[m.name.toLowerCase()];
-    const paid = rec&&rec.paid;
-    const dateStr = rec&&rec.paymentDate
-      ? new Date(rec.paymentDate+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'})
-      : rec&&rec.paidDate ? new Date(rec.paidDate).toLocaleDateString('en-GB',{day:'numeric',month:'short'}) : '—';
+    const paid = rec && rec.paid;
+    const dateStr = rec && rec.paymentDate
+      ? new Date(rec.paymentDate+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})
+      : rec && rec.paidDate
+        ? new Date(rec.paidDate).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})
+        : '—';
     return `<tr>
       <td style="font-family:monospace;font-size:.74rem">${m.id}</td>
       <td><strong>${m.name}</strong></td>
       <td>${m.voice}</td>
-      <td>GHS ${rec?rec.amount:cat.amount}</td>
-      <td><span class="adm-pill ${paid?'adm-pill-green':'adm-pill-red'}">${paid?'Paid':'Unpaid'}</span></td>
+      <td>GHS ${rec ? rec.amount : cat.amount}</td>
+      <td><span class="adm-pill ${paid ? 'adm-pill-green' : 'adm-pill-red'}">${paid ? 'Paid' : 'Unpaid'}</span></td>
       <td>${dateStr}</td>
-      <td style="font-size:.8rem;color:var(--t400)">${rec&&rec.recordedBy?rec.recordedBy:'—'}</td>
-      <td style="display:flex;gap:5px">
-        ${!paid?`<button class="adm-btn adm-btn-green adm-btn-sm" onclick="markPayPaid('${catKey}','${m.id}','${month}','${year}')">Mark Paid</button>`:''}
-        ${paid?`<button class="adm-btn adm-btn-sm adm-btn-o" onclick="markPayUnpaid('${catKey}','${m.id}','${month}','${year}')">Undo</button>`:''}
-      </td>
+      <td style="font-size:.8rem;color:var(--t400)">${rec && rec.recordedBy ? rec.recordedBy : '—'}</td>
     </tr>`;
   });
 
-  // Extra rows from Finance records not in member list
-  const memberIds = new Set(ms.map(m=>m.id));
+  // Finance-only entries not in the member list
+  const memberIds   = new Set(ms.map(m=>m.id));
   const memberNames = new Set(ms.map(m=>m.name.toLowerCase()));
   const extraRows = records
-    .filter(r=>r.paid&&r.month===month&&r.year===year)
+    .filter(r=>r.paid && r.month===month && r.year===year)
     .filter(r=>{
       const notInList = !memberIds.has(r.memberId) && !memberNames.has((r.memberName||'').toLowerCase());
       if(!srch) return notInList;
@@ -1052,8 +1050,8 @@ function renderPayTable(catKey){
     })
     .map(r=>{
       const dateStr = r.paymentDate
-        ? new Date(r.paymentDate+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'})
-        : r.paidDate ? new Date(r.paidDate).toLocaleDateString('en-GB',{day:'numeric',month:'short'}) : '—';
+        ? new Date(r.paymentDate+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})
+        : r.paidDate ? new Date(r.paidDate).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}) : '—';
       return `<tr style="background:#f0fdf4">
         <td style="font-family:monospace;font-size:.74rem;color:var(--t400)">${r.memberId||'—'}</td>
         <td><strong>${r.memberName||'—'}</strong> <span style="font-size:.7rem;color:#15803d;font-style:italic">Finance entry</span></td>
@@ -1062,12 +1060,11 @@ function renderPayTable(catKey){
         <td><span class="adm-pill adm-pill-green">Paid</span></td>
         <td>${dateStr}</td>
         <td style="font-size:.8rem;color:var(--t400)">${r.recordedBy||'Finance Director'}</td>
-        <td></td>
       </tr>`;
     });
 
   if(!memberRows.length && !extraRows.length){
-    tbody.innerHTML=`<tr><td colspan="8" class="adm-empty">No members yet. Add members or click "Generate Records".</td></tr>`;
+    tbody.innerHTML=`<tr><td colspan="7" class="adm-empty">No members yet. Add members first.</td></tr>`;
     return;
   }
   tbody.innerHTML = [...memberRows, ...extraRows].join('');
