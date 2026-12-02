@@ -1162,13 +1162,281 @@ function exportDues(){ exportAllPay(); }
 // ═══════════════════════════════════════════
 function loadFinSummary(){
   const PAY_CONF = {
-    dues:    { key:'sne_pay_dues',    label:'Monthly Dues',        color:'#1e3a8a' },
-    welfare: { key:'sne_pay_welfare', label:'Welfare',             color:'#15803d' },
-    costume: { key:'sne_pay_costume', label:'Costume',             color:'#7c3aed' },
-    trip:    { key:'sne_pay_trip',    label:'Trip/Transportation', color:'#b45309' }
+    dues:    { key:'sne_pay_dues',    label:'Monthly Dues',        color:'#1e3a8a', kpiId:'fsKpiDues'    },
+    welfare: { key:'sne_pay_welfare', label:'Welfare',             color:'#15803d', kpiId:'fsKpiWelfare' },
+    costume: { key:'sne_pay_costume', label:'Costume',             color:'#7c3aed', kpiId:'fsKpiCostume' },
+    trip:    { key:'sne_pay_trip',    label:'Trip/Transportation', color:'#b45309', kpiId:'fsKpiTrip'    }
   };
   const K_EXP = 'sne_fin_expenses';
   const K_INC = 'sne_fin_income';
+
+  function fmt(n){ return 'GHS '+(n||0).toLocaleString('en-GH',{minimumFractionDigits:2,maximumFractionDigits:2}); }
+  function fmtD(d){ if(!d) return '—'; return new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}); }
+  function fmtDT(d){ if(!d) return '—'; return new Date(d).toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}); }
+  function moName(m){ return ['','Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][parseInt(m)]||m; }
+
+  // ── Wire tabs ──
+  document.querySelectorAll('[data-fstab]').forEach(tab=>{
+    tab.onclick = ()=>{
+      document.querySelectorAll('[data-fstab]').forEach(t=>t.classList.remove('active'));
+      document.querySelectorAll('#pageFinSummary .adm-att-panel').forEach(p=>p.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById(tab.dataset.fstab)?.classList.add('active');
+    };
+  });
+
+  // ── Gather all paid member payments ──
+  let memberPayTotal = 0;
+  const catTotals = {};
+  const allPayRows = [];
+
+  Object.entries(PAY_CONF).forEach(([k,c])=>{
+    const rs = G(c.key).filter(r=>r.paid);
+    const sum = rs.reduce((s,r)=>s+(r.amount||0),0);
+    catTotals[k] = { label:c.label, sum, color:c.color, count:rs.length };
+    memberPayTotal += sum;
+    // Update category KPI card
+    const kpiEl = document.getElementById(c.kpiId);
+    if(kpiEl) kpiEl.textContent = fmt(sum);
+    rs.forEach(r=>{
+      let displayName = r.memberName;
+      if(!displayName || displayName==='—'){
+        const found = G(KM).find(m=>m.id===r.memberId);
+        displayName = found ? found.name : (r.memberId||'—');
+      }
+      allPayRows.push({
+        date:    r.paymentDate ? r.paymentDate+'T12:00:00' : (r.paidDate||''),
+        name:    displayName,
+        cat:     c.label,
+        catKey:  k,
+        color:   c.color,
+        period:  moName(r.month)+' '+(r.year||''),
+        amount:  r.amount||0,
+        type:    'Member Payment',
+        by:      r.recordedBy || 'Finance Director'
+      });
+    });
+  });
+
+  // ── Ticket sales ──
+  const tickets = G(KT).filter(t=>t.status==='paid');
+  const tickTotal = tickets.reduce((s,t)=>s+(t.amount||0),0);
+  const kpiTickEl = document.getElementById('fsKpiTickets');
+  if(kpiTickEl) kpiTickEl.textContent = fmt(tickTotal);
+  tickets.forEach(t=>{
+    allPayRows.push({
+      date:   t.time||'',
+      name:   t.name||'—',
+      cat:    'Concert Ticket',
+      catKey: 'tickets',
+      color:  '#0891b2',
+      period: t.concert||'—',
+      amount: t.amount||0,
+      type:   'Ticket Sale',
+      by:     'Website / Admin'
+    });
+  });
+
+  // ── Other income ──
+  const otherIncs = G(K_INC);
+  const otherTotal = otherIncs.reduce((s,r)=>s+(parseFloat(r.amount)||0),0);
+  const kpiOtherEl = document.getElementById('fsKpiOther');
+  if(kpiOtherEl) kpiOtherEl.textContent = fmt(otherTotal);
+  otherIncs.forEach(r=>{
+    allPayRows.push({
+      date:   r.date||'',
+      name:   r.from||'—',
+      cat:    r.type||'Other Income',
+      catKey: 'other',
+      color:  '#64748b',
+      period: '—',
+      amount: parseFloat(r.amount)||0,
+      type:   'Other Income',
+      by:     r.recordedBy||'Finance Director'
+    });
+  });
+
+  // ── Expenses ──
+  const expenses = G(K_EXP);
+  const expTotal  = expenses.reduce((s,e)=>s+(parseFloat(e.amount)||0),0);
+
+  // ── Totals ──
+  const totalIncome = memberPayTotal + tickTotal + otherTotal;
+  const netBalance  = totalIncome - expTotal;
+
+  // ── Banner ──
+  const incEl  = document.getElementById('fsTotalIncome');
+  const incSub = document.getElementById('fsTotalIncomeSub');
+  const expEl  = document.getElementById('fsTotalExpenses');
+  const balEl  = document.getElementById('fsNetBalance');
+  if(incEl)  incEl.textContent  = fmt(totalIncome);
+  if(incSub) incSub.textContent = `Members ${fmt(memberPayTotal)}  ·  Tickets ${fmt(tickTotal)}  ·  Other ${fmt(otherTotal)}`;
+  if(expEl)  expEl.textContent  = fmt(expTotal);
+  if(balEl){
+    balEl.textContent = fmt(netBalance);
+    balEl.style.color = netBalance < 0 ? '#fca5a5' : '#86efac';
+  }
+
+  // ── Income by Source bars ──
+  const sources = [
+    { label:'Member Payments',      sum:memberPayTotal, color:'#1e3a8a', sub:Object.values(catTotals).map(c=>`${c.label}: ${fmt(c.sum)}`).join('  ·  ') },
+    { label:'Concert Ticket Sales', sum:tickTotal,      color:'#0891b2', sub:tickets.length+' orders' },
+    { label:'Other Income',         sum:otherTotal,     color:'#15803d', sub:otherIncs.length+' entries' }
+  ];
+  const grand = totalIncome || 1;
+  const incBreak = document.getElementById('fsIncomeBreakdown');
+  if(incBreak) incBreak.innerHTML = sources.map(s=>`
+    <div style="padding:13px 20px;border-bottom:1px solid var(--border-lt)">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+        <span style="font-size:.86rem;font-weight:700;color:var(--t700)">${s.label}</span>
+        <span style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:700;color:${s.color}">${fmt(s.sum)}</span>
+      </div>
+      <div style="height:7px;background:var(--border-lt);border-radius:50px;overflow:hidden;margin-bottom:4px">
+        <div style="height:100%;width:${Math.round(s.sum/grand*100)}%;background:${s.color};border-radius:50px"></div>
+      </div>
+      <span style="font-size:.74rem;color:var(--t400)">${s.sub}</span>
+    </div>`).join('');
+
+  // ── Category breakdown ──
+  const catBreak = document.getElementById('fsCategoryBreakdown');
+  if(catBreak) catBreak.innerHTML = Object.values(catTotals).map(c=>`
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:13px 20px;border-bottom:1px solid var(--border-lt)">
+      <div style="display:flex;align-items:center;gap:10px">
+        <span style="display:inline-block;width:11px;height:11px;border-radius:50%;background:${c.color};flex-shrink:0"></span>
+        <div>
+          <p style="font-size:.86rem;font-weight:700;color:var(--t700)">${c.label}</p>
+          <p style="font-size:.74rem;color:var(--t400)">${c.count} payment${c.count!==1?'s':''}</p>
+        </div>
+      </div>
+      <span style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:700;color:${c.color}">${fmt(c.sum)}</span>
+    </div>`).join('');
+
+  // ── Expenses table ──
+  const expTotalLbl = document.getElementById('fsExpensesTotalLbl');
+  const expBody     = document.getElementById('fsExpensesBody');
+  if(expTotalLbl) expTotalLbl.textContent = fmt(expTotal);
+  if(expBody){
+    if(!expenses.length){
+      expBody.innerHTML='<tr><td colspan="5" class="adm-empty">No expenses recorded yet. The Finance Director records these.</td></tr>';
+    } else {
+      const expCatCls={'Program / Event':'adm-pill-purple',Welfare:'adm-pill-green',Costume:'adm-pill-amber',Transport:'adm-pill-blue',Venue:'adm-pill-blue',Printing:'adm-pill-gray',Other:'adm-pill-gray',Dues:'adm-pill-blue','Program Tickets':'adm-pill-purple','Trip/Transportation':'adm-pill-amber'};
+      const renderExp = (srch='') => {
+        let rows = [...expenses].sort((a,b)=>new Date(b.date||0)-new Date(a.date||0));
+        if(srch) rows = rows.filter(e=>(e.note||'').toLowerCase().includes(srch)||(e.cat||'').toLowerCase().includes(srch));
+        expBody.innerHTML = rows.length
+          ? rows.map(e=>`<tr>
+              <td>${fmtDT(e.date)}</td>
+              <td><span class="adm-pill ${expCatCls[e.cat]||'adm-pill-gray'}">${e.cat||'—'}</span></td>
+              <td>${e.note||'—'}</td>
+              <td style="font-weight:700;color:#be123c">${fmt(parseFloat(e.amount)||0)}</td>
+              <td style="font-size:.8rem;color:var(--t400)">${e.recordedBy||'Finance Director'}</td>
+            </tr>`).join('')
+          : '<tr><td colspan="5" class="adm-empty">No matches.</td></tr>';
+      };
+      renderExp();
+      const expSrch = document.getElementById('fsExpSearch');
+      if(expSrch) expSrch.oninput = ()=>renderExp(expSrch.value.toLowerCase());
+    }
+  }
+
+  // ── Other income table ──
+  const incTotalLbl = document.getElementById('fsOtherIncTotalLbl');
+  const incBody     = document.getElementById('fsOtherIncBody');
+  if(incTotalLbl) incTotalLbl.textContent = fmt(otherTotal);
+  if(incBody){
+    if(!otherIncs.length){
+      incBody.innerHTML='<tr><td colspan="5" class="adm-empty">No other income recorded yet.</td></tr>';
+    } else {
+      const tcls={Donation:'adm-pill-green',Offering:'adm-pill-blue',Sponsorship:'adm-pill-purple',Fundraising:'adm-pill-amber',Other:'adm-pill-gray'};
+      const renderOtherInc = (srch='') => {
+        let rows = [...otherIncs].sort((a,b)=>new Date(b.date||0)-new Date(a.date||0));
+        if(srch) rows = rows.filter(r=>(r.from||'').toLowerCase().includes(srch)||(r.type||'').toLowerCase().includes(srch));
+        incBody.innerHTML = rows.length
+          ? rows.map(r=>`<tr>
+              <td>${fmtDT(r.date)}</td>
+              <td><span class="adm-pill ${tcls[r.type]||'adm-pill-gray'}">${r.type||'—'}</span></td>
+              <td><strong>${r.from||'—'}</strong></td>
+              <td style="font-weight:700;color:#166534">${fmt(parseFloat(r.amount)||0)}</td>
+              <td style="font-size:.8rem;color:var(--t400)">${r.recordedBy||'Finance Director'}</td>
+            </tr>`).join('')
+          : '<tr><td colspan="5" class="adm-empty">No matches.</td></tr>';
+      };
+      renderOtherInc();
+      const incSrch = document.getElementById('fsIncSearch');
+      if(incSrch) incSrch.oninput = ()=>renderOtherInc(incSrch.value.toLowerCase());
+    }
+  }
+
+  // ── Member payments table (Payments tab) ──
+  allPayRows.sort((a,b)=>new Date(b.date||0)-new Date(a.date||0));
+  const payBody = document.getElementById('fsPayBody');
+  const renderPayBody = (srch='') => {
+    let rows = allPayRows.filter(r=>r.type==='Member Payment');
+    if(srch) rows = rows.filter(r=>r.name.toLowerCase().includes(srch)||r.cat.toLowerCase().includes(srch));
+    if(!payBody) return;
+    payBody.innerHTML = rows.length
+      ? rows.map(r=>`<tr>
+          <td>${fmtD(r.date)}</td>
+          <td><strong>${r.name}</strong></td>
+          <td><span class="adm-pill" style="background:${r.color}22;color:${r.color};border:1px solid ${r.color}44">${r.cat}</span></td>
+          <td style="font-size:.82rem;color:var(--t400)">${r.period}</td>
+          <td style="font-weight:700;color:#166534">${fmt(r.amount)}</td>
+          <td style="font-size:.8rem;color:var(--t400)">${r.by}</td>
+        </tr>`).join('')
+      : '<tr><td colspan="6" class="adm-empty">No member payments recorded yet.</td></tr>';
+  };
+  renderPayBody();
+  const paySrch = document.getElementById('fsPaySearch');
+  if(paySrch) paySrch.oninput = ()=>renderPayBody(paySrch.value.toLowerCase());
+
+  // ── Full log (Full Log tab) ──
+  const fullLogBody = document.getElementById('fsFullLog');
+  const renderFullLog = () => {
+    const srch = (document.getElementById('fsSearch')?.value||'').toLowerCase();
+    const catF = document.getElementById('fsCatFilter')?.value||'';
+    let rows = allPayRows;
+    if(srch) rows = rows.filter(r=>r.name.toLowerCase().includes(srch)||r.cat.toLowerCase().includes(srch));
+    if(catF) rows = rows.filter(r=>r.catKey===catF);
+    if(!fullLogBody) return;
+    fullLogBody.innerHTML = rows.length
+      ? rows.map(r=>`<tr>
+          <td>${fmtD(r.date)}</td>
+          <td><strong>${r.name}</strong></td>
+          <td><span class="adm-pill" style="background:${r.color}22;color:${r.color};border:1px solid ${r.color}44">${r.cat}</span></td>
+          <td style="font-size:.82rem;color:var(--t400)">${r.period}</td>
+          <td style="font-weight:700;color:#166534">${fmt(r.amount)}</td>
+          <td><span class="adm-pill adm-pill-gray" style="font-size:.62rem">${r.type}</span></td>
+          <td style="font-size:.8rem;color:var(--t400)">${r.by}</td>
+        </tr>`).join('')
+      : '<tr><td colspan="7" class="adm-empty">No transactions match your filter.</td></tr>';
+  };
+  const srchEl = document.getElementById('fsSearch');
+  const catEl  = document.getElementById('fsCatFilter');
+  if(srchEl) srchEl.oninput  = renderFullLog;
+  if(catEl)  catEl.onchange  = renderFullLog;
+  renderFullLog();
+
+  // ── Export ──
+  const expBtn = document.getElementById('exportFinSummaryBtn');
+  if(expBtn) expBtn.onclick = () => {
+    let csv = 'MEMBER PAYMENTS\nDate,Member Name,Category,Period,Amount (GHS),Recorded By\n';
+    allPayRows.filter(r=>r.type==='Member Payment').forEach(r=>{
+      csv+=`"${fmtD(r.date)}","${r.name}","${r.cat}","${r.period}",${r.amount},"${r.by}"\n`;
+    });
+    csv += '\nTICKET SALES\nDate,Customer,Concert,Amount (GHS)\n';
+    tickets.forEach(t=>{ csv+=`"${fmtD(t.time)}","${t.name||''}","${t.concert||''}",${t.amount||0}\n`; });
+    csv += '\nOTHER INCOME\nDate,Type,Received From,Amount (GHS),Recorded By\n';
+    otherIncs.forEach(r=>{ csv+=`"${fmtDT(r.date)}","${r.type}","${r.from||''}",${parseFloat(r.amount)||0},"${r.recordedBy||''}"\n`; });
+    csv += '\nEXPENSES\nDate,Category,Description,Amount (GHS),Recorded By\n';
+    expenses.forEach(e=>{ csv+=`"${fmtDT(e.date)}","${e.cat}","${e.note||''}",${parseFloat(e.amount)||0},"${e.recordedBy||''}"\n`; });
+    csv += `\nSUMMARY\nTotal Income,,,,${totalIncome.toFixed(2)},\nTotal Expenses,,,,${expTotal.toFixed(2)},\nNet Balance,,,,${netBalance.toFixed(2)},\n`;
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
+    a.download='SNE_FinancialSummary_'+new Date().toISOString().split('T')[0]+'.csv';
+    a.click();
+    toast('Financial summary exported!','success');
+  };
+}
 
   function fmt(n){ return 'GHS '+(n||0).toLocaleString('en-GH',{minimumFractionDigits:2,maximumFractionDigits:2}); }
   function fmtD(d){ if(!d) return '—'; return new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}); }
