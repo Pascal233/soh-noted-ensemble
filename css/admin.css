@@ -315,6 +315,7 @@ input, select, textarea { font-family: var(--fb); }
 /* ── PAGES ── */
 .adm-page { display: none; padding: 28px; animation: fadein .2s ease; }
 .adm-page.active { display: block; }
+#pageFinSummary.adm-page { padding: 20px 28px; }
 @keyframes fadein { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
 
 .adm-page-header { margin-bottom: 28px; display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; }

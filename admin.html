@@ -642,10 +642,12 @@
 
 <!-- ══ FINANCIAL SUMMARY ══ -->
 <div class="adm-page" id="pageFinSummary">
-  <div class="adm-page-header">
+
+  <!-- ── COMPACT HEADER with export ── -->
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px">
     <div>
-      <h2>Financial Summary</h2>
-      <p>Complete income, expenditure and balance overview for Soh NOTED Ensemble.</p>
+      <h2 style="font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:700;color:var(--navy);margin-bottom:2px">Financial Summary</h2>
+      <p style="font-size:.8rem;color:var(--t400)">Income, expenditure and balance — Soh NOTED Ensemble</p>
     </div>
     <button class="adm-btn adm-btn-o adm-btn-sm" id="exportFinSummaryBtn">
       <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
@@ -653,86 +655,82 @@
     </button>
   </div>
 
-  <!-- ── TOP BALANCE BANNER ── -->
-  <div style="background:linear-gradient(135deg,#0f1e4a 0%,#1e3a8a 55%,#1e40af 100%);border-radius:16px;padding:32px 36px;margin-bottom:22px;position:relative;overflow:hidden">
-    <div style="position:absolute;top:-50px;right:-50px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.04);pointer-events:none"></div>
-    <div style="position:absolute;bottom:-40px;left:-40px;width:160px;height:160px;border-radius:50%;background:rgba(190,18,60,.06);pointer-events:none"></div>
-    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;position:relative;z-index:1">
-      <!-- Total Income -->
-      <div style="text-align:center;padding:8px 0">
-        <p style="font-size:.6rem;text-transform:uppercase;letter-spacing:.16em;color:rgba(255,255,255,.5);margin-bottom:10px">Total Income</p>
-        <p style="font-family:'Cormorant Garamond',serif;font-size:2.4rem;font-weight:700;color:#86efac;line-height:1;margin-bottom:8px" id="fsTotalIncome">GHS 0.00</p>
-        <p style="font-size:.74rem;color:rgba(255,255,255,.45);line-height:1.5" id="fsTotalIncomeSub">All sources</p>
+  <!-- ── BALANCE BANNER — compact 3 columns ── -->
+  <div style="background:linear-gradient(135deg,#0f1e4a 0%,#1e3a8a 55%,#1e40af 100%);border-radius:14px;padding:20px 28px;margin-bottom:14px;position:relative;overflow:hidden">
+    <div style="position:absolute;top:-40px;right:-40px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.04);pointer-events:none"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;position:relative;z-index:1">
+      <div style="text-align:center">
+        <p style="font-size:.58rem;text-transform:uppercase;letter-spacing:.14em;color:rgba(255,255,255,.5);margin-bottom:6px">Total Income</p>
+        <p style="font-family:'Cormorant Garamond',serif;font-size:1.9rem;font-weight:700;color:#86efac;line-height:1;margin-bottom:4px" id="fsTotalIncome">GHS 0.00</p>
+        <p style="font-size:.7rem;color:rgba(255,255,255,.4)" id="fsTotalIncomeSub">All sources</p>
       </div>
-      <!-- Total Expenses -->
-      <div style="text-align:center;padding:8px 0;border-left:1px solid rgba(255,255,255,.12);border-right:1px solid rgba(255,255,255,.12)">
-        <p style="font-size:.6rem;text-transform:uppercase;letter-spacing:.16em;color:rgba(255,255,255,.5);margin-bottom:10px">Total Expenses</p>
-        <p style="font-family:'Cormorant Garamond',serif;font-size:2.4rem;font-weight:700;color:#fca5a5;line-height:1;margin-bottom:8px" id="fsTotalExpenses">GHS 0.00</p>
-        <p style="font-size:.74rem;color:rgba(255,255,255,.45)">Recorded by Finance</p>
+      <div style="text-align:center;border-left:1px solid rgba(255,255,255,.12);border-right:1px solid rgba(255,255,255,.12)">
+        <p style="font-size:.58rem;text-transform:uppercase;letter-spacing:.14em;color:rgba(255,255,255,.5);margin-bottom:6px">Total Expenses</p>
+        <p style="font-family:'Cormorant Garamond',serif;font-size:1.9rem;font-weight:700;color:#fca5a5;line-height:1;margin-bottom:4px" id="fsTotalExpenses">GHS 0.00</p>
+        <p style="font-size:.7rem;color:rgba(255,255,255,.4)">Recorded by Finance</p>
       </div>
-      <!-- Net Balance -->
-      <div style="text-align:center;padding:8px 0">
-        <p style="font-size:.6rem;text-transform:uppercase;letter-spacing:.16em;color:rgba(255,255,255,.5);margin-bottom:10px">Net Balance</p>
-        <p style="font-family:'Cormorant Garamond',serif;font-size:2.4rem;font-weight:700;line-height:1;margin-bottom:8px" id="fsNetBalance">GHS 0.00</p>
-        <p style="font-size:.74rem;color:rgba(255,255,255,.45)">Income − Expenses</p>
+      <div style="text-align:center">
+        <p style="font-size:.58rem;text-transform:uppercase;letter-spacing:.14em;color:rgba(255,255,255,.5);margin-bottom:6px">Net Balance</p>
+        <p style="font-family:'Cormorant Garamond',serif;font-size:1.9rem;font-weight:700;line-height:1;margin-bottom:4px" id="fsNetBalance">GHS 0.00</p>
+        <p style="font-size:.7rem;color:rgba(255,255,255,.4)">Income − Expenses</p>
       </div>
     </div>
   </div>
 
-  <!-- ── KPI ROW ── -->
-  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:22px" id="fsKpiRow">
-    <div class="adm-card" style="margin:0;padding:16px;text-align:center;border-top:3px solid #1e3a8a">
-      <p style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;color:#1e3a8a;line-height:1" id="fsKpiDues">GHS 0</p>
-      <p style="font-size:.62rem;color:var(--t400);text-transform:uppercase;letter-spacing:.08em;margin-top:4px">Monthly Dues</p>
+  <!-- ── KPI STRIP — all 6 in one row, compact ── -->
+  <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:14px">
+    <div style="background:#fff;border:1px solid var(--border);border-top:3px solid #1e3a8a;border-radius:10px;padding:11px 10px;text-align:center">
+      <p style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:700;color:#1e3a8a;line-height:1" id="fsKpiDues">GHS 0</p>
+      <p style="font-size:.58rem;color:var(--t400);text-transform:uppercase;letter-spacing:.06em;margin-top:3px">Dues</p>
     </div>
-    <div class="adm-card" style="margin:0;padding:16px;text-align:center;border-top:3px solid #15803d">
-      <p style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;color:#15803d;line-height:1" id="fsKpiWelfare">GHS 0</p>
-      <p style="font-size:.62rem;color:var(--t400);text-transform:uppercase;letter-spacing:.08em;margin-top:4px">Welfare</p>
+    <div style="background:#fff;border:1px solid var(--border);border-top:3px solid #15803d;border-radius:10px;padding:11px 10px;text-align:center">
+      <p style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:700;color:#15803d;line-height:1" id="fsKpiWelfare">GHS 0</p>
+      <p style="font-size:.58rem;color:var(--t400);text-transform:uppercase;letter-spacing:.06em;margin-top:3px">Welfare</p>
     </div>
-    <div class="adm-card" style="margin:0;padding:16px;text-align:center;border-top:3px solid #7c3aed">
-      <p style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;color:#7c3aed;line-height:1" id="fsKpiCostume">GHS 0</p>
-      <p style="font-size:.62rem;color:var(--t400);text-transform:uppercase;letter-spacing:.08em;margin-top:4px">Costume</p>
+    <div style="background:#fff;border:1px solid var(--border);border-top:3px solid #7c3aed;border-radius:10px;padding:11px 10px;text-align:center">
+      <p style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:700;color:#7c3aed;line-height:1" id="fsKpiCostume">GHS 0</p>
+      <p style="font-size:.58rem;color:var(--t400);text-transform:uppercase;letter-spacing:.06em;margin-top:3px">Costume</p>
     </div>
-    <div class="adm-card" style="margin:0;padding:16px;text-align:center;border-top:3px solid #b45309">
-      <p style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;color:#b45309;line-height:1" id="fsKpiTrip">GHS 0</p>
-      <p style="font-size:.62rem;color:var(--t400);text-transform:uppercase;letter-spacing:.08em;margin-top:4px">Trip/Transport</p>
+    <div style="background:#fff;border:1px solid var(--border);border-top:3px solid #b45309;border-radius:10px;padding:11px 10px;text-align:center">
+      <p style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:700;color:#b45309;line-height:1" id="fsKpiTrip">GHS 0</p>
+      <p style="font-size:.58rem;color:var(--t400);text-transform:uppercase;letter-spacing:.06em;margin-top:3px">Trip</p>
     </div>
-    <div class="adm-card" style="margin:0;padding:16px;text-align:center;border-top:3px solid #0891b2">
-      <p style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;color:#0891b2;line-height:1" id="fsKpiTickets">GHS 0</p>
-      <p style="font-size:.62rem;color:var(--t400);text-transform:uppercase;letter-spacing:.08em;margin-top:4px">Tickets</p>
+    <div style="background:#fff;border:1px solid var(--border);border-top:3px solid #0891b2;border-radius:10px;padding:11px 10px;text-align:center">
+      <p style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:700;color:#0891b2;line-height:1" id="fsKpiTickets">GHS 0</p>
+      <p style="font-size:.58rem;color:var(--t400);text-transform:uppercase;letter-spacing:.06em;margin-top:3px">Tickets</p>
     </div>
-    <div class="adm-card" style="margin:0;padding:16px;text-align:center;border-top:3px solid #64748b">
-      <p style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;color:#64748b;line-height:1" id="fsKpiOther">GHS 0</p>
-      <p style="font-size:.62rem;color:var(--t400);text-transform:uppercase;letter-spacing:.08em;margin-top:4px">Other Income</p>
+    <div style="background:#fff;border:1px solid var(--border);border-top:3px solid #64748b;border-radius:10px;padding:11px 10px;text-align:center">
+      <p style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:700;color:#64748b;line-height:1" id="fsKpiOther">GHS 0</p>
+      <p style="font-size:.58rem;color:var(--t400);text-transform:uppercase;letter-spacing:.06em;margin-top:3px">Other</p>
     </div>
   </div>
 
   <!-- ── TABS ── -->
-  <div class="adm-att-tabs" style="margin-bottom:20px">
+  <div class="adm-att-tabs" style="margin-bottom:14px">
     <button class="adm-att-tab active" data-fstab="fsTabPayments">Member Payments</button>
     <button class="adm-att-tab" data-fstab="fsTabExpenses">Expenses</button>
     <button class="adm-att-tab" data-fstab="fsTabOtherInc">Other Income</button>
-    <button class="adm-att-tab" data-fstab="fsTabFullLog">Full Transaction Log</button>
+    <button class="adm-att-tab" data-fstab="fsTabFullLog">Full Log</button>
   </div>
 
   <!-- ── TAB: MEMBER PAYMENTS ── -->
   <div class="adm-att-panel active" id="fsTabPayments">
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px">
       <div class="adm-card" style="margin:0">
-        <div class="adm-card-head"><h4>Income by Source</h4></div>
+        <div class="adm-card-head" style="padding:12px 18px"><h4 style="font-size:.95rem">Income by Source</h4></div>
         <div id="fsIncomeBreakdown" style="padding:4px 0"></div>
       </div>
       <div class="adm-card" style="margin:0">
-        <div class="adm-card-head"><h4>Payments by Category</h4></div>
+        <div class="adm-card-head" style="padding:12px 18px"><h4 style="font-size:.95rem">By Category</h4></div>
         <div id="fsCategoryBreakdown" style="padding:4px 0"></div>
       </div>
     </div>
-    <div class="adm-card">
-      <div class="adm-card-head">
-        <h4>All Member Payments</h4>
-        <input class="adm-search" type="text" id="fsPaySearch" placeholder="Search name…" style="min-width:160px"/>
+    <div class="adm-card" style="margin:0">
+      <div class="adm-card-head" style="padding:12px 18px">
+        <h4 style="font-size:.95rem">All Member Payments</h4>
+        <input class="adm-search" type="text" id="fsPaySearch" placeholder="Search name…" style="min-width:140px"/>
       </div>
-      <div class="adm-table-wrap">
+      <div class="adm-table-wrap" style="max-height:260px;overflow-y:auto">
         <table class="adm-table">
           <thead><tr><th>Date Paid</th><th>Member Name</th><th>Category</th><th>Period</th><th>Amount</th><th>Recorded By</th></tr></thead>
           <tbody id="fsPayBody"><tr><td colspan="6" class="adm-empty">No member payments yet.</td></tr></tbody>
@@ -743,17 +741,15 @@
 
   <!-- ── TAB: EXPENSES ── -->
   <div class="adm-att-panel" id="fsTabExpenses">
-    <div class="adm-card">
-      <div class="adm-card-head">
-        <h4>All Expenses
-          <span style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:700;color:#be123c;margin-left:10px" id="fsExpensesTotalLbl">GHS 0.00</span>
-        </h4>
-        <input class="adm-search" type="text" id="fsExpSearch" placeholder="Search…" style="min-width:160px"/>
+    <div class="adm-card" style="margin:0">
+      <div class="adm-card-head" style="padding:12px 18px">
+        <h4 style="font-size:.95rem">All Expenses &nbsp;<span style="font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:700;color:#be123c" id="fsExpensesTotalLbl">GHS 0.00</span></h4>
+        <input class="adm-search" type="text" id="fsExpSearch" placeholder="Search…" style="min-width:140px"/>
       </div>
-      <div class="adm-table-wrap">
+      <div class="adm-table-wrap" style="max-height:400px;overflow-y:auto">
         <table class="adm-table">
           <thead><tr><th>Date</th><th>Category</th><th>Description</th><th>Amount</th><th>Recorded By</th></tr></thead>
-          <tbody id="fsExpensesBody"><tr><td colspan="5" class="adm-empty">No expenses recorded yet. The Finance Director records these.</td></tr></tbody>
+          <tbody id="fsExpensesBody"><tr><td colspan="5" class="adm-empty">No expenses recorded yet.</td></tr></tbody>
         </table>
       </div>
     </div>
@@ -761,14 +757,12 @@
 
   <!-- ── TAB: OTHER INCOME ── -->
   <div class="adm-att-panel" id="fsTabOtherInc">
-    <div class="adm-card">
-      <div class="adm-card-head">
-        <h4>Other Income — Donations, Offerings &amp; Sponsorships
-          <span style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:700;color:#166534;margin-left:10px" id="fsOtherIncTotalLbl">GHS 0.00</span>
-        </h4>
-        <input class="adm-search" type="text" id="fsIncSearch" placeholder="Search…" style="min-width:160px"/>
+    <div class="adm-card" style="margin:0">
+      <div class="adm-card-head" style="padding:12px 18px">
+        <h4 style="font-size:.95rem">Other Income &nbsp;<span style="font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:700;color:#166534" id="fsOtherIncTotalLbl">GHS 0.00</span></h4>
+        <input class="adm-search" type="text" id="fsIncSearch" placeholder="Search…" style="min-width:140px"/>
       </div>
-      <div class="adm-table-wrap">
+      <div class="adm-table-wrap" style="max-height:400px;overflow-y:auto">
         <table class="adm-table">
           <thead><tr><th>Date</th><th>Type</th><th>Received From</th><th>Amount</th><th>Recorded By</th></tr></thead>
           <tbody id="fsOtherIncBody"><tr><td colspan="5" class="adm-empty">No other income recorded yet.</td></tr></tbody>
@@ -779,23 +773,23 @@
 
   <!-- ── TAB: FULL LOG ── -->
   <div class="adm-att-panel" id="fsTabFullLog">
-    <div class="adm-card">
-      <div class="adm-card-head">
-        <h4>Complete Transaction Log</h4>
+    <div class="adm-card" style="margin:0">
+      <div class="adm-card-head" style="padding:12px 18px">
+        <h4 style="font-size:.95rem">Complete Transaction Log</h4>
         <div style="display:flex;gap:8px">
-          <input class="adm-search" type="text" id="fsSearch" placeholder="Search…" style="min-width:150px"/>
+          <input class="adm-search" type="text" id="fsSearch" placeholder="Search…" style="min-width:130px"/>
           <select class="adm-select" id="fsCatFilter">
             <option value="">All</option>
-            <option value="dues">Monthly Dues</option>
+            <option value="dues">Dues</option>
             <option value="welfare">Welfare</option>
             <option value="costume">Costume</option>
-            <option value="trip">Trip/Transportation</option>
-            <option value="tickets">Concert Tickets</option>
-            <option value="other">Other Income</option>
+            <option value="trip">Trip</option>
+            <option value="tickets">Tickets</option>
+            <option value="other">Other</option>
           </select>
         </div>
       </div>
-      <div class="adm-table-wrap">
+      <div class="adm-table-wrap" style="max-height:400px;overflow-y:auto">
         <table class="adm-table">
           <thead><tr><th>Date</th><th>Member / Source</th><th>Category</th><th>Period</th><th>Amount</th><th>Type</th><th>Recorded By</th></tr></thead>
           <tbody id="fsFullLog"><tr><td colspan="7" class="adm-empty">No transactions yet.</td></tr></tbody>
