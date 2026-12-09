@@ -273,12 +273,15 @@ input, select, textarea { font-family: var(--fb); }
 /* ── MAIN AREA ── */
 .adm-main {
   margin-left: var(--sidebar);
-  width: calc(100% - var(--sidebar));
-  flex: 1; min-height: 100vh;
-  display: flex; flex-direction: column;
+  flex: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
   background: var(--bg);
   overflow-x: hidden;
-  min-width: 0;
+  /* Fixed sidebar is out of flow — we must set an explicit width */
+  width: calc(100vw - var(--sidebar));
+  max-width: calc(100vw - var(--sidebar));
   box-sizing: border-box;
 }
 
@@ -611,7 +614,7 @@ input, select, textarea { font-family: var(--fb); }
 @media(max-width:768px) {
   .adm-sidebar { transform: translateX(-100%); box-shadow: none; }
   .adm-sidebar.open { transform: translateX(0); box-shadow: var(--sh4); }
-  .adm-main { margin-left: 0; }
+  .adm-main { margin-left: 0; width: 100vw; max-width: 100vw; }
   .adm-menu-tog { display: flex; }
   .adm-topbar { padding: 0 16px; }
   .adm-topbar-user { display: none; }
