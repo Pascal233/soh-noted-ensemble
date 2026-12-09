@@ -8,7 +8,26 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="css/admin.css"/>
+<link rel="stylesheet" href="css/admin.css?v=2"/>
+<style>
+/* Hard override - forces correct layout regardless of CSS cache */
+.adm-main {
+  margin-left: 220px !important;
+  width: calc(100vw - 220px) !important;
+  max-width: calc(100vw - 220px) !important;
+  box-sizing: border-box !important;
+  overflow-x: hidden !important;
+}
+.adm-page {
+  width: 100% !important;
+  box-sizing: border-box !important;
+  overflow-x: hidden !important;
+}
+#pageFinSummary * { min-width: 0 !important; box-sizing: border-box !important; }
+@media(max-width:1024px){
+  .adm-main { margin-left: 0 !important; width: 100vw !important; max-width: 100vw !important; }
+}
+</style>
 </head>
 <body>
 
