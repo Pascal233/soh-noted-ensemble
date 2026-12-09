@@ -654,35 +654,33 @@
   </div>
 
   <!-- ── TOP BALANCE BANNER ── -->
-  <div style="background:linear-gradient(135deg,#0f1e4a 0%,#1e3a8a 55%,#1e40af 100%);border-radius:16px;padding:28px 32px;margin-bottom:22px;position:relative;overflow:hidden">
+  <div style="background:linear-gradient(135deg,#0f1e4a 0%,#1e3a8a 55%,#1e40af 100%);border-radius:16px;padding:32px 36px;margin-bottom:22px;position:relative;overflow:hidden">
     <div style="position:absolute;top:-50px;right:-50px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.04);pointer-events:none"></div>
     <div style="position:absolute;bottom:-40px;left:-40px;width:160px;height:160px;border-radius:50%;background:rgba(190,18,60,.06);pointer-events:none"></div>
-    <div style="display:grid;grid-template-columns:1fr 1px 1fr 1px 1fr;gap:0;position:relative;z-index:1">
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;position:relative;z-index:1">
       <!-- Total Income -->
-      <div style="padding:0 24px 0 0;text-align:center">
-        <p style="font-size:.6rem;text-transform:uppercase;letter-spacing:.16em;color:rgba(255,255,255,.45);margin-bottom:8px">Total Income</p>
-        <p style="font-family:'Cormorant Garamond',serif;font-size:2.6rem;font-weight:700;color:#86efac;line-height:1;margin-bottom:6px" id="fsTotalIncome">GHS 0.00</p>
-        <p style="font-size:.74rem;color:rgba(255,255,255,.4)" id="fsTotalIncomeSub">All sources</p>
+      <div style="text-align:center;padding:8px 0">
+        <p style="font-size:.6rem;text-transform:uppercase;letter-spacing:.16em;color:rgba(255,255,255,.5);margin-bottom:10px">Total Income</p>
+        <p style="font-family:'Cormorant Garamond',serif;font-size:2.4rem;font-weight:700;color:#86efac;line-height:1;margin-bottom:8px" id="fsTotalIncome">GHS 0.00</p>
+        <p style="font-size:.74rem;color:rgba(255,255,255,.45);line-height:1.5" id="fsTotalIncomeSub">All sources</p>
       </div>
-      <div style="background:rgba(255,255,255,.1)"></div>
       <!-- Total Expenses -->
-      <div style="padding:0 24px;text-align:center">
-        <p style="font-size:.6rem;text-transform:uppercase;letter-spacing:.16em;color:rgba(255,255,255,.45);margin-bottom:8px">Total Expenses</p>
-        <p style="font-family:'Cormorant Garamond',serif;font-size:2.6rem;font-weight:700;color:#fca5a5;line-height:1;margin-bottom:6px" id="fsTotalExpenses">GHS 0.00</p>
-        <p style="font-size:.74rem;color:rgba(255,255,255,.4)">Recorded by Finance</p>
+      <div style="text-align:center;padding:8px 0;border-left:1px solid rgba(255,255,255,.12);border-right:1px solid rgba(255,255,255,.12)">
+        <p style="font-size:.6rem;text-transform:uppercase;letter-spacing:.16em;color:rgba(255,255,255,.5);margin-bottom:10px">Total Expenses</p>
+        <p style="font-family:'Cormorant Garamond',serif;font-size:2.4rem;font-weight:700;color:#fca5a5;line-height:1;margin-bottom:8px" id="fsTotalExpenses">GHS 0.00</p>
+        <p style="font-size:.74rem;color:rgba(255,255,255,.45)">Recorded by Finance</p>
       </div>
-      <div style="background:rgba(255,255,255,.1)"></div>
       <!-- Net Balance -->
-      <div style="padding:0 0 0 24px;text-align:center">
-        <p style="font-size:.6rem;text-transform:uppercase;letter-spacing:.16em;color:rgba(255,255,255,.45);margin-bottom:8px">Net Balance</p>
-        <p style="font-family:'Cormorant Garamond',serif;font-size:2.6rem;font-weight:700;line-height:1;margin-bottom:6px" id="fsNetBalance">GHS 0.00</p>
-        <p style="font-size:.74rem;color:rgba(255,255,255,.4)">Income − Expenses</p>
+      <div style="text-align:center;padding:8px 0">
+        <p style="font-size:.6rem;text-transform:uppercase;letter-spacing:.16em;color:rgba(255,255,255,.5);margin-bottom:10px">Net Balance</p>
+        <p style="font-family:'Cormorant Garamond',serif;font-size:2.4rem;font-weight:700;line-height:1;margin-bottom:8px" id="fsNetBalance">GHS 0.00</p>
+        <p style="font-size:.74rem;color:rgba(255,255,255,.45)">Income − Expenses</p>
       </div>
     </div>
   </div>
 
   <!-- ── KPI ROW ── -->
-  <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:22px" id="fsKpiRow">
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:22px" id="fsKpiRow">
     <div class="adm-card" style="margin:0;padding:16px;text-align:center;border-top:3px solid #1e3a8a">
       <p style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;color:#1e3a8a;line-height:1" id="fsKpiDues">GHS 0</p>
       <p style="font-size:.62rem;color:var(--t400);text-transform:uppercase;letter-spacing:.08em;margin-top:4px">Monthly Dues</p>

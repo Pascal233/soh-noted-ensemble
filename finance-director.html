@@ -79,13 +79,16 @@ input,select,textarea{font-family:'Montserrat',sans-serif}
 .fin-fg{margin-bottom:16px;text-align:left}
 .fin-fg label{display:block;font-size:.64rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--t700);margin-bottom:7px}
 .fin-input-wrap{position:relative;display:flex;align-items:center}
-.fin-input-icon{position:absolute;left:14px;color:var(--t400);display:flex;align-items:center;pointer-events:none}
-.fin-fg input{width:100%;padding:12px 14px 12px 42px;border:1.5px solid var(--border);border-radius:var(--r);font-family:var(--fb);font-size:.88rem;color:var(--t900);background:var(--bg);transition:border-color var(--ease),box-shadow var(--ease)}
-.fin-fg input:focus{outline:none;border-color:var(--green);background:var(--white);box-shadow:0 0 0 3px rgba(21,128,61,.1)}
-.fin-eye{position:absolute;right:12px;color:var(--t400);cursor:pointer;background:none;border:none;display:flex;align-items:center;padding:4px;border-radius:5px;transition:color var(--ease)}
+.fin-input-icon{position:absolute;left:14px;color:var(--t400);display:flex;align-items:center;pointer-events:none;z-index:2}
+/* Login screen inputs — with icon padding */
+.fin-login-card .fin-fg input{width:100%;padding:13px 14px 13px 44px;border:1.5px solid var(--border);border-radius:var(--r);font-family:var(--fb);font-size:.92rem;color:var(--t900);background:#ffffff;transition:border-color var(--ease),box-shadow var(--ease)}
+.fin-login-card .fin-fg input:focus{outline:none;border-color:var(--green);background:#ffffff;box-shadow:0 0 0 3px rgba(21,128,61,.12)}
+/* Password field — no left icon so normal padding */
+.fin-login-card .fin-fg input[type=password]{padding:13px 44px 13px 44px}
+.fin-eye{position:absolute;right:12px;color:var(--t400);cursor:pointer;background:none;border:none;display:flex;align-items:center;padding:4px;border-radius:5px;transition:color var(--ease);z-index:2}
 .fin-eye:hover{color:var(--green)}
 .fin-error{font-size:.78rem;color:var(--crimson);min-height:16px;margin:6px 0;text-align:left}
-.fin-submit-btn{width:100%;padding:13px;background:linear-gradient(135deg,var(--green-dark),var(--green));color:#fff;border:none;border-radius:var(--r);font-family:var(--fb);font-size:.84rem;font-weight:700;letter-spacing:.06em;cursor:pointer;transition:all var(--ease);margin-top:4px}
+.fin-submit-btn{width:100%;padding:14px;background:linear-gradient(135deg,var(--green-dark),var(--green));color:#fff;border:none;border-radius:var(--r);font-family:var(--fb);font-size:.88rem;font-weight:700;letter-spacing:.06em;cursor:pointer;transition:all var(--ease);margin-top:6px}
 .fin-submit-btn:hover{background:linear-gradient(135deg,var(--green),var(--green-mid));transform:translateY(-1px);box-shadow:0 8px 24px rgba(21,128,61,.35)}
 .fin-back{display:inline-flex;align-items:center;gap:6px;margin-top:20px;font-size:.8rem;color:var(--t400);transition:color var(--ease)}
 .fin-back:hover{color:var(--green)}
