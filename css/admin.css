@@ -191,7 +191,7 @@ input, select, textarea { font-family: var(--fb); }
 /* ══════════════════════════════════════════════
    DASHBOARD SHELL
 ══════════════════════════════════════════════ */
-.adm-dash { display: flex; min-height: 100vh; }
+.adm-dash { display: flex; min-height: 100vh; overflow-x: hidden; }
 
 /* ── SIDEBAR ── */
 .adm-sidebar {
@@ -276,6 +276,8 @@ input, select, textarea { font-family: var(--fb); }
   flex: 1; min-height: 100vh;
   display: flex; flex-direction: column;
   background: var(--bg);
+  overflow-x: hidden;
+  min-width: 0;
 }
 
 /* ── TOP BAR ── */
@@ -313,10 +315,14 @@ input, select, textarea { font-family: var(--fb); }
 }
 
 /* ── PAGES ── */
-.adm-page { display: none; padding: 28px; animation: fadein .2s ease; }
+.adm-page { display: none; padding: 28px; animation: fadein .2s ease; overflow-x: hidden; }
 .adm-page.active { display: block; }
-#pageFinSummary.adm-page { padding: 20px 28px; }
+#pageFinSummary.adm-page { padding: 18px 24px; }
 @keyframes fadein { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+
+/* Financial Summary specific — ensure nothing clips */
+#pageFinSummary * { min-width: 0; }
+#pageFinSummary .adm-att-tabs { flex-wrap: wrap; }
 
 .adm-page-header { margin-bottom: 28px; display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 .adm-page-header h2 { font-family: var(--fd); font-size: 2rem; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
