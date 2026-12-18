@@ -105,10 +105,10 @@ function setRecord(sId,mId,status,extra={}){
 
 // ── Concert prices (editable) ──
 const DEFAULT_PRICES = {
-  concert1:{name:'Christmas Carol Concert 2026', student:30,regular:50,vip:150},
-  concert2:{name:'Easter Cantata 2027',          student:35,regular:60,vip:180},
-  concert3:{name:"Founders' Night Gala",         student:50,regular:100,vip:300}
+  concert1:{name:'Singing Our Heritage', student:0, regular:0, vip:0}
 };
+
+
 function getPrices(){ return GO('sne_prices') || DEFAULT_PRICES; }
 
 // ── Ticket price calculator ──
@@ -423,10 +423,10 @@ function loadConcerts(){
   const tickets=G(KT);
   const grid=document.getElementById('adminConcertsGrid');
   const concerts=[
-    {key:'concert1',date:'Sat, 20 Dec 2026',venue:'Wesley Methodist Cathedral, Kumasi',badge:'On Sale'},
-    {key:'concert2',date:'Fri, 2 Apr 2027', venue:'Kumasi City Auditorium',              badge:'Coming Soon'},
-    {key:'concert3',date:'Sat, 15 May 2027',venue:'Golden Tulip Hotel, Kumasi',          badge:'Limited'},
+    {key:'concert1',date:'Date to be announced',venue:'Kumasi, Ashanti Region',badge:'Upcoming Program'},
   ];
+
+
   grid.innerHTML=concerts.map(c=>{
     const p=prices[c.key]||{};
     const sold=tickets.filter(t=>t.concert===p.name&&t.status==='paid');
