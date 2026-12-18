@@ -1162,6 +1162,21 @@ function showDigitalTicket(d) {
 window.closeDigitalTicket = function() {
   const ov = document.getElementById('digitalTicketOverlay');
   if (ov) { ov.style.display = 'none'; document.body.style.overflow = ''; }
+
+// Preview ticket (for demo/testing before concert goes live)
+window.previewTicket = function() {
+  activeConcert = { name: 'Singing Our Heritage' };
+  showDigitalTicket({
+    ref:     'SNE-PREVIEW-' + Math.floor(Math.random()*900000+100000),
+    name:    'Preview Guest',
+    concert: 'Singing Our Heritage',
+    type:    'Regular',
+    qty:     1,
+    amount:  0,
+    status:  'pending'
+  });
+};
+
 };
 
 window.printDigitalTicket = function() {
