@@ -200,7 +200,7 @@ function runPaystack(email, amount, name, phone, qty) {
     },
     callback: r => {
       closeTicketModal();
-      saveTicketOrder(email, email, phone, qty, total, 'paystack', 'paid', r.reference);
+      saveTicketOrder(name, email, phone, type, qty, total, 'paystack', 'paid', r.reference);
       showToast('Payment successful! Ref: ' + r.reference, 'success');
     },
     onClose:  ()  => showToast('Payment cancelled.', 'error')
@@ -1101,9 +1101,10 @@ document.getElementById('attendance')?.addEventListener('click',()=>{
 // ══════════════════════════════════════════════
 
 function saveTicketOrder(name, email, phone, type, qty, amount, method, status, ref) {
+  const orderRef = ref || ('SNE-' + Date.now());
   const tickets = JSON.parse(localStorage.getItem('sne_tickets') || '[]');
   tickets.push({
-    ref:     ref || 'SNE-' + Date.now(),
+    ref:     orderRef,
     name:    name,
     email:   email,
     phone:   phone,
@@ -1116,7 +1117,66 @@ function saveTicketOrder(name, email, phone, type, qty, amount, method, status, 
     time:    new Date().toISOString()
   });
   localStorage.setItem('sne_tickets', JSON.stringify(tickets));
+  // Show digital ticket if payment confirmed or pending
+  showDigitalTicket({
+    ref:     orderRef,
+    name:    name,
+    concert: activeConcert ? activeConcert.name : 'Singing Our Heritage',
+    type:    type,
+    qty:     qty,
+    amount:  amount,
+    status:  status
+  });
 }
+
+// ── Digital Ticket ─────────────────────────────────────────────
+function showDigitalTicket(d) {
+  const ov = document.getElementById('digitalTicketOverlay');
+  if (!ov) return;
+  document.getElementById('dTicketConcert').textContent = d.concert;
+  document.getElementById('dTicketName').textContent    = d.name;
+  document.getElementById('dTicketType').textContent    = d.type ? (d.type.charAt(0).toUpperCase() + d.type.slice(1)) : '—';
+  document.getElementById('dTicketQty').textContent     = d.qty + ' ticket' + (d.qty > 1 ? 's' : '');
+  document.getElementById('dTicketAmount').textContent  = 'GHS ' + (d.amount || 0).toLocaleString();
+  document.getElementById('dTicketRef').textContent     = d.ref;
+  // Status pill
+  const statusEl = document.getElementById('dTicketStatus');
+  if (d.status === 'paid') {
+    statusEl.innerHTML = `<span style="display:inline-flex;align-items:center;gap:6px;background:#dcfce7;color:#166534;padding:6px 18px;border-radius:50px;font-size:.78rem;font-weight:700">
+      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      Payment Confirmed</span>`;
+  } else {
+    statusEl.innerHTML = `<span style="display:inline-flex;align-items:center;gap:6px;background:#fefce8;color:#854d0e;padding:6px 18px;border-radius:50px;font-size:.78rem;font-weight:700">
+      Awaiting Payment Confirmation</span>`;
+  }
+  // Generate QR using free API
+  const qrData = encodeURIComponent(d.ref + '|' + d.name + '|' + d.concert + '|' + d.type + 'x' + d.qty);
+  const qrEl = document.getElementById('dTicketQR');
+  qrEl.innerHTML = `<img src="https://api.qrserver.com/v1/create-qr-code/?size=130x130&data=${qrData}" 
+    alt="QR Code" style="width:130px;height:130px;border-radius:8px" onerror="this.parentNode.innerHTML='<span style=font-size:.7rem;color:#94a3b8>QR unavailable offline</span>'"/>`;
+  // Show overlay
+  ov.style.display = 'flex';
+  document.body.style.overflow = 'hidden';
+}
+
+window.closeDigitalTicket = function() {
+  const ov = document.getElementById('digitalTicketOverlay');
+  if (ov) { ov.style.display = 'none'; document.body.style.overflow = ''; }
+};
+
+window.printDigitalTicket = function() {
+  const card = document.getElementById('digitalTicketCard');
+  if (!card) return;
+  const w = window.open('', '_blank');
+  w.document.write(`<!DOCTYPE html><html><head><title>Your Ticket – Soh NOTED Ensemble</title>
+  <style>body{margin:0;padding:20px;background:#f1f5f9;display:flex;justify-content:center;font-family:Montserrat,sans-serif}
+  @media print{body{background:#fff;padding:0}}</style>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet"/>
+  </head><body>${card.outerHTML}</body></html>`);
+  w.document.close();
+  setTimeout(() => { w.print(); }, 600);
+};
+
 
 // Save contact form message to admin
 document.getElementById('contactForm')?.addEventListener('submit', function saveMsg() {

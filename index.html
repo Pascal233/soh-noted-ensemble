@@ -15,7 +15,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
 <script src="https://js.paystack.co/v1/inline.js" defer></script>
 <link rel="stylesheet" href="css/styles.css"/>
-</head>
+<style>@media print { body > *:not(#digitalTicketOverlay) { display:none!important } #digitalTicketOverlay { position:static!important; display:block!important; background:none!important; padding:0!important } }</style></head>
 <body>
 
 <nav class="navbar" role="navigation" aria-label="Main navigation">
@@ -593,6 +593,88 @@
 <!-- Scroll top -->
 <button class="scroll-top" id="scrollTop" aria-label="Scroll to top">
   <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+
+<!-- Digital Ticket Modal -->
+<div id="digitalTicketOverlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:4000;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(8px)">
+  <div id="digitalTicketCard" style="background:#fff;border-radius:20px;width:100%;max-width:420px;overflow:hidden;box-shadow:0 32px 80px rgba(0,0,0,.4);font-family:Montserrat,sans-serif">
+
+    <!-- Ticket header -->
+    <div style="background:linear-gradient(135deg,#0f1e4a,#1e3a8a);padding:28px 28px 20px;text-align:center;position:relative">
+      <div style="position:absolute;top:-30px;right:-30px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.05)"></div>
+      <img src="images/logo.png" style="width:56px;height:56px;border-radius:50%;background:#fff;padding:4px;margin:0 auto 12px;display:block;object-fit:contain" onerror="this.style.display=`none`"/>
+      <p style="font-size:.6rem;text-transform:uppercase;letter-spacing:.18em;color:rgba(255,255,255,.5);margin-bottom:4px">Soh NOTED Ensemble</p>
+      <h2 style="font-family:Cormorant Garamond,serif;font-size:1.5rem;font-weight:700;color:#fff;margin-bottom:2px" id="dTicketConcert">—</h2>
+      <p style="font-size:.78rem;color:rgba(255,255,255,.55)" id="dTicketDate">Kumasi, Ghana</p>
+    </div>
+
+    <!-- Perforated edge -->
+    <div style="display:flex;align-items:center;margin:0 -1px">
+      <div style="width:20px;height:20px;border-radius:50%;background:#f1f5f9;flex-shrink:0"></div>
+      <div style="flex:1;border-top:2px dashed #e2e8f0"></div>
+      <div style="width:20px;height:20px;border-radius:50%;background:#f1f5f9;flex-shrink:0"></div>
+    </div>
+
+    <!-- Ticket body -->
+    <div style="padding:20px 28px">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px">
+        <div>
+          <p style="font-size:.6rem;text-transform:uppercase;letter-spacing:.12em;color:#94a3b8;margin-bottom:3px">Name</p>
+          <p style="font-size:.88rem;font-weight:700;color:#0f172a" id="dTicketName">—</p>
+        </div>
+        <div>
+          <p style="font-size:.6rem;text-transform:uppercase;letter-spacing:.12em;color:#94a3b8;margin-bottom:3px">Ticket Type</p>
+          <p style="font-size:.88rem;font-weight:700;color:#0f172a" id="dTicketType">—</p>
+        </div>
+        <div>
+          <p style="font-size:.6rem;text-transform:uppercase;letter-spacing:.12em;color:#94a3b8;margin-bottom:3px">Quantity</p>
+          <p style="font-size:.88rem;font-weight:700;color:#0f172a" id="dTicketQty">—</p>
+        </div>
+        <div>
+          <p style="font-size:.6rem;text-transform:uppercase;letter-spacing:.12em;color:#94a3b8;margin-bottom:3px">Amount Paid</p>
+          <p style="font-size:.88rem;font-weight:700;color:#15803d" id="dTicketAmount">—</p>
+        </div>
+      </div>
+
+      <!-- Reference number -->
+      <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px 16px;text-align:center;margin-bottom:20px">
+        <p style="font-size:.6rem;text-transform:uppercase;letter-spacing:.12em;color:#94a3b8;margin-bottom:4px">Reference Number</p>
+        <p style="font-family:monospace;font-size:1.1rem;font-weight:700;color:#1e3a8a;letter-spacing:.08em" id="dTicketRef">—</p>
+      </div>
+
+      <!-- QR Code -->
+      <div style="display:flex;justify-content:center;margin-bottom:20px">
+        <div id="dTicketQR" style="width:140px;height:140px;background:#f1f5f9;border-radius:12px;display:flex;align-items:center;justify-content:center;border:1px solid #e2e8f0">
+          <span style="font-size:.72rem;color:#94a3b8;text-align:center">QR Code</span>
+        </div>
+      </div>
+
+      <!-- Payment status -->
+      <div id="dTicketStatus" style="text-align:center;margin-bottom:16px">
+        <span style="display:inline-flex;align-items:center;gap:6px;background:#dcfce7;color:#166534;padding:6px 18px;border-radius:50px;font-size:.78rem;font-weight:700">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          Payment Confirmed
+        </span>
+      </div>
+
+      <p style="font-size:.72rem;color:#94a3b8;text-align:center;line-height:1.6;margin-bottom:20px">Present this ticket at the venue entrance. Keep the reference number safe.</p>
+
+      <!-- Action buttons -->
+      <div style="display:flex;gap:10px">
+        <button onclick="printDigitalTicket()" style="flex:1;padding:12px;background:linear-gradient(135deg,#0f1e4a,#1e3a8a);color:#fff;border:none;border-radius:10px;font-family:Montserrat,sans-serif;font-size:.82rem;font-weight:700;cursor:pointer">
+          Print / Save</button>
+        <button onclick="closeDigitalTicket()" style="flex:1;padding:12px;background:transparent;color:#94a3b8;border:1.5px solid #e2e8f0;border-radius:10px;font-family:Montserrat,sans-serif;font-size:.82rem;font-weight:600;cursor:pointer">
+          Close</button>
+      </div>
+    </div>
+
+    <!-- Bottom strip -->
+    <div style="background:linear-gradient(135deg,#0f1e4a,#1e3a8a);padding:10px 28px;text-align:center">
+      <p style="font-size:.62rem;color:rgba(255,255,255,.4);letter-spacing:.08em">SOH NOTED ENSEMBLE &nbsp;&middot;&nbsp; NOTED WELL</p>
+    </div>
+
+  </div>
+</div>
+
 </button>
 
 <!-- Toast -->
