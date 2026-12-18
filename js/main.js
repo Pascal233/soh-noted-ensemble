@@ -138,6 +138,13 @@ document.querySelectorAll('.popt').forEach(opt => {
     if (radio) radio.checked = true;
     const ussdBox = document.getElementById('ussdInfo');
     ussdBox?.classList.toggle('show', radio?.value === 'ussd');
+    // Show ref in USSD box
+    if (radio?.value === 'ussd') {
+      const ref = 'SNE-' + Date.now();
+      const refEl = document.getElementById('ussdRefDisplay');
+      if (refEl) refEl.textContent = ref;
+      opt.dataset.pendingRef = ref;
+    }
   });
 });
 
@@ -160,7 +167,7 @@ document.getElementById('ticketForm')?.addEventListener('submit', e => {
   if (method === 'paystack') {
     if (typeof PaystackPop === 'undefined') { showToast('Paystack is loading, please try again.', 'error'); return; }
     runPaystack(email, total, name, phone, qty);
-  } else if (method === 'momo' || method === 'ussd') {
+  } else if (method === 'ussd') {
     // Save pending order to admin
     saveTicketOrder(name, email, phone, type, qty, total, method, 'pending');
     closeTicketModal();
