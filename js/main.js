@@ -64,25 +64,11 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
 
 // ── Concert data ────────────────────────────────────────────────
 const CONCERTS = {
-  concert1: {
-    name:   'Christmas Carol Concert 2026',
-    date:   'Saturday, 20 December 2026',
-    venue:  'Wesley Methodist Cathedral, Kumasi',
-    prices: { student: 30, regular: 50, vip: 150 },
-    currency: 'GHS'
-  },
-  concert2: {
-    name:   'Easter Cantata 2027',
-    date:   'Friday, 2 April 2027',
-    venue:  'Kumasi City Auditorium',
-    prices: { student: 35, regular: 60, vip: 180 },
-    currency: 'GHS'
-  },
-  concert3: {
-    name:   "Founders' Night Gala 2027",
-    date:   'Saturday, 15 May 2027',
-    venue:  'Golden Tulip Hotel, Kumasi',
-    prices: { student: 50, regular: 100, vip: 300 },
+  soh1: {
+    name:   'Singing Our Heritage',
+    date:   'Date to be announced — 2025',
+    venue:  'Kumasi, Ashanti Region',
+    prices: { student: 20, regular: 50, vip: 100 },
     currency: 'GHS'
   }
 };
