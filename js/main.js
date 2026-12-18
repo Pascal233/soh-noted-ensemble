@@ -89,6 +89,8 @@ function openModal(id) {
   document.body.style.overflow = 'hidden';
   updateSummary();
 }
+window.openModal = openModal;
+
 
 function closeTicketModal() {
   document.getElementById('ticketModal').classList.remove('active');
